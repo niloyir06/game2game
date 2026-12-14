@@ -1,0 +1,32 @@
+# Revised by Claude (Opus 5.5) on 2026-11-30 after round 1 of RL experiment 2.
+# Feedback used: held-out dev curves, dev games by mechanic and how they ended, and the
+# training logs (stage switches, episode lengths, solves by group). Round 1's test
+# scores were also visible in the session, but the changes below come from dev and logs.
+#
+# What round 1 showed:
+#  - The untrained student ends every game at once and earns nothing until it gets
+#    early wins. Pure easy singles gave wins within 10M steps; my first design mixed
+#    singles with pairs, capped the warm-up at 10M, released the student with no wins,
+#    then kept under 1% singles, so it never learned (0% on dev in all 5 seeds).
+#  - Every working curriculum levels off on dev by 125M steps (the learning rate runs
+#    down), so time spent on the target mix after about 100M adds little.
+#  - Darkness (M3) and monsters (M5) stay about 10 points behind. Their failures are
+#    mostly giving up: finishing without the relic (25% of M3/M5 dev games).
+#
+# Changes:
+#  1. Start with pure easy singles and leave only at 50% solved. The cap (40M) is far
+#     above the ~10M round 1 needed, so the stage can't release a student with no wins.
+#  2. Bring in hard (large) layouts with singles and pairs, before combinations, so
+#     longer routes are learned on simple rules.
+#  3. Reach the target mix around 40M steps, earlier than the timetables (65M).
+#  4. Keep 20% review of the whole pool, and oversample hard M3 and M5 levels, where
+#     persistence is what fails.
+#
+# 1. Foothold: easy singles until half are solved.
+stage singles/easy=1 solve=0.5 min=6M max=40M
+# 2. Pairs and large layouts on simple rules.
+stage pairs/easy=0.45 singles/easy=0.15 singles/hard=0.2 pairs/hard=0.2 solve=0.6 min=4M max=15M
+# 3. Combinations, 12M steps.
+stage triples/easy=0.3 triples/hard=0.25 fours/easy=0.1 pairs/hard=0.2 singles=0.15 steps=12M
+# 4. Target: the test kind, extra hard M3 and M5, and review.
+stage triples/hard=0.3 fours/hard=0.3 has:M3/hard=0.1 has:M5/hard=0.1 all=0.2

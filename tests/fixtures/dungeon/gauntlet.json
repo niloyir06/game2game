@@ -1,0 +1,24 @@
+{
+  "id": "gauntlet",
+  "game": "dungeon",
+  "schema_version": 1,
+  "source": "fixture",
+  "max_steps": 30,
+  "hp": 1,
+  "loophole": "ledger",
+  "start_room": "r1",
+  "exit_room": "r5",
+  "rooms": {
+    "r1": {"dark": false, "exits": {"north": "r2", "east": "r4"}, "items": ["dagger", "silver_dust"]},
+    "r2": {"dark": false, "exits": {"south": "r1", "north": "r3"}, "items": []},
+    "r3": {"dark": false, "exits": {"south": "r2", "east": "r5"}, "items": ["relic"]},
+    "r4": {"dark": false, "exits": {"west": "r1"}, "items": []},
+    "r5": {"dark": false, "exits": {"west": "r3"}, "items": []}
+  },
+  "doors": [],
+  "gates": [],
+  "boulders": [],
+  "traps": [{"from": "r1", "direction": "east"}],
+  "monsters": [{"id": "wraith_1", "type": "wraith", "room": "r2", "guards": "north"}],
+  "inscriptions": [{"id": "seal_1", "from": "r3", "direction": "east", "word": "EMBER", "mural_room": "r4"}]
+}

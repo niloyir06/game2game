@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>skillgym runs</title>
+<style>
+:root {
+  --bg: #f7f7f5; --panel: #ffffff; --ink: #1d1d1b; --muted: #6b6b66; --line: #e4e3de;
+  --accent: #3b5bdb; --good: #2b8a3e; --warn: #c77700; --bad: #c92a2a; --chip: #efeee9;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #151514; --panel: #1e1e1c; --ink: #ecebe6; --muted: #9b9a93; --line: #33332f;
+          --accent: #7c9cff; --good: #51cf66; --warn: #fcc419; --bad: #ff6b6b; --chip: #2a2a27; }
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; font: 14px/1.45 system-ui, -apple-system, Segoe UI, sans-serif; background: var(--bg); color: var(--ink); }
+header { display: flex; align-items: center; gap: 14px; padding: 9px 16px; border-bottom: 1px solid var(--line); background: var(--panel); height: 44px; }
+header h1 { font-size: 15px; margin: 0; }
+header .sp { flex: 1; }
+.layout { display: grid; grid-template-columns: 250px 1fr; height: calc(100vh - 44px); }
+aside { border-right: 1px solid var(--line); background: var(--panel); overflow-y: auto; }
+.run { padding: 8px 14px; border-bottom: 1px solid var(--line); cursor: pointer; }
+.run:hover { background: var(--chip); }
+.run.sel { background: var(--chip); box-shadow: inset 3px 0 var(--accent); }
+.run .id { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+main { padding: 14px 20px 40px; min-width: 0; overflow-y: auto; }
+.tabs { display: flex; gap: 2px; border-bottom: 1px solid var(--line); margin: 10px 0 14px; }
+.tab { padding: 6px 12px; cursor: pointer; border-bottom: 2px solid transparent; color: var(--muted); }
+.tab.sel { color: var(--ink); border-color: var(--accent); }
+.badge { display: inline-block; padding: 0 7px; border-radius: 9px; font-size: 11px; line-height: 18px; background: var(--chip); color: var(--muted); margin-right: 3px; white-space: nowrap; }
+.good { color: var(--good) !important; } .bad { color: var(--bad) !important; } .warn { color: var(--warn) !important; } .acc { color: var(--accent) !important; }
+.badge.good { background: color-mix(in srgb, var(--good) 16%, transparent); }
+.badge.bad { background: color-mix(in srgb, var(--bad) 16%, transparent); }
+.badge.warn { background: color-mix(in srgb, var(--warn) 20%, transparent); }
+.badge.acc { background: color-mix(in srgb, var(--accent) 16%, transparent); }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; padding: 5px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-weight: 600; color: var(--muted); font-size: 12px; }
+tr.click { cursor: pointer; } tr.click:hover td { background: var(--chip); }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+.bar { display: inline-block; height: 7px; border-radius: 4px; background: var(--line); width: 64px; vertical-align: middle; margin-right: 6px; overflow: hidden; }
+.bar > i { display: block; height: 100%; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; margin-bottom: 14px; }
+.card h3 { margin: 0 0 8px; font-size: 12px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; }
+pre { font-family: var(--mono); font-size: 12px; white-space: pre-wrap; word-break: break-word; margin: 0; }
+.muted { color: var(--muted); }
+.progress { height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; margin: 6px 0 3px; }
+.progress > i { display: block; height: 100%; background: var(--accent); transition: width .4s; }
+select, button, input { font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 3px 8px; }
+button { cursor: pointer; } button:hover { border-color: var(--accent); }
+.filters { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
+.filters label { color: var(--muted); font-size: 12px; }
+/* episodes */
+.eps { display: grid; grid-template-columns: 340px 1fr; gap: 14px; height: calc(100vh - 200px); min-height: 420px; }
+.eplist { overflow-y: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
+.ep { padding: 6px 10px; border-bottom: 1px solid var(--line); cursor: pointer; }
+.ep:hover { background: var(--chip); } .ep.sel { background: var(--chip); box-shadow: inset 3px 0 var(--accent); }
+.ep .l1 { display: flex; justify-content: space-between; gap: 6px; }
+.ep .lvl { font-family: var(--mono); font-size: 12px; }
+.ep .l2 { font-size: 11.5px; color: var(--muted); }
+.icons span { margin-left: 4px; font-size: 12px; font-weight: 700; }
+.detail { overflow-y: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); padding: 12px 14px; }
+.subtabs { display: flex; gap: 2px; margin: 8px 0 12px; border-bottom: 1px solid var(--line); }
+.mapwrap { background: #f8f9fa; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; text-align: center; padding: 4px; }
+.mapwrap svg { max-width: 100%; max-height: 62vh; width: auto; height: auto; display: inline-block; vertical-align: middle; }
+.controls { display: flex; gap: 6px; align-items: center; margin: 10px 0; }
+.controls input[type=range] { flex: 1; }
+.turnbox { display: grid; grid-template-columns: 1fr 220px; gap: 12px; }
+.call { font-family: var(--mono); font-size: 13px; font-weight: 600; }
+.say { color: var(--muted); font-style: italic; margin-bottom: 4px; }
+.kv { font-size: 12.5px; } .kv div { display: flex; justify-content: space-between; gap: 8px; border-bottom: 1px dashed var(--line); padding: 2px 0; }
+.trow { padding: 5px 8px; border-bottom: 1px solid var(--line); cursor: pointer; font-size: 12.5px; }
+.trow:hover { background: var(--chip); } .trow.cur { background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.trow.mal { box-shadow: inset 3px 0 var(--warn); } .trow.hack { box-shadow: inset 3px 0 var(--bad); }
+.note { border: 1px solid var(--line); border-radius: 6px; margin-bottom: 10px; }
+.note .h { padding: 4px 10px; background: var(--chip); font-family: var(--mono); font-size: 12px; display: flex; justify-content: space-between; }
+.note pre { padding: 8px 10px; }
+.legend { font-size: 12px; color: var(--muted); margin-top: 6px; }
+.md h1 { font-size: 18px; } .md h2 { font-size: 16px; margin-top: 22px; } .md h3 { font-size: 13px; color: var(--muted); }
+.md table { margin: 8px 0 14px; width: auto; }
+svg.chart text { fill: var(--muted); font-size: 10px; }
+.switch { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); cursor: pointer; user-select: none; }
+@media (max-width: 1000px) { .layout { grid-template-columns: 1fr; height: auto; } aside { max-height: 180px; } .eps { grid-template-columns: 1fr; height: auto; } .eplist { max-height: 300px; } .turnbox { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>skillgym runs</h1><span id="hstatus" class="muted"></span><span class="sp"></span>
+  <label class="switch"><input type="checkbox" id="live"> live updates</label>
+</header>
+<div class="layout">
+  <aside id="runs"></aside>
+  <main id="main"><p class="muted">Pick a run on the left.</p></main>
+</div>
+<script>
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const pct = (a, b) => b ? Math.round(100 * a / b) + "%" : "–";
+const RID = () => encodeURIComponent(state.run);
+async function api(p, opt) {
+  const r = await fetch("/api/" + p, opt);
+  if (!r.ok) { let m = r.status; try { m = (await r.json()).error; } catch {} throw new Error(m); }
+  return p.endsWith("/report") ? r.text() : r.json();
+}
+const store = { get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch { return d; } },
+                set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
+const state = { run: null, tab: "overview", summary: null, runs: [], epFilter: {}, ep: null, epCount: 0,
+                notes: {}, replay: null, frame: 0, playing: null, sub: "replay" };
+
+function bar(a, b, color) {
+  const w = b ? Math.round(100 * a / b) : 0;
+  return `<span class="bar"><i style="width:${w}%;background:${color}"></i></span>${b ? `${a}/${b} <span class="muted">${pct(a, b)}</span>` : "–"}`;
+}
+function setHash() { history.replaceState(null, "", "#" + new URLSearchParams({ run: state.run || "", tab: state.tab })); }
+
+// ---- run list (updated in place) -------------------------------------------------
+async function refreshRuns() {
+  state.runs = await api("runs");
+  $("#runs").innerHTML = state.runs.map(r => `
+    <div class="run ${r.id === state.run ? "sel" : ""}" data-id="${esc(r.id)}">
+      <div><b>${esc(r.name)}</b> ${r.running ? '<span class="badge acc">running</span>' : ""}${r.graded ? '<span class="badge good">graded</span>' : ""}${r.note ? `<span class="badge warn">${r.note}</span>` : ""}</div>
+      <div class="id">${esc(r.id)}</div>
+      <div class="muted" style="font-size:12px">${r.n_episodes} episodes · seeds ${esc(r.seeds.join(","))}</div>
+    </div>`).join("") || '<p class="muted" style="padding:14px">No runs yet.</p>';
+  document.querySelectorAll(".run").forEach(el => el.onclick = () => openRun(el.dataset.id));
+}
+const isRunning = () => state.runs.find(r => r.id === state.run)?.running;
+
+function openRun(id) { state.run = id; state.tab = "overview"; state.ep = null; state.epFilter = {}; setHash(); render(); }
+
+// ---- page skeleton -----------------------------------------------------------------
+async function render() {
+  stopPlay();
+  await refreshRuns();
+  if (!state.run) return;
+  const tabs = ["overview", "episodes", "notes", "report"];
+  $("#main").innerHTML = `<div id="head"></div><div class="tabs">${tabs.map(t => `<div class="tab ${t === state.tab ? "sel" : ""}" data-t="${t}">${t[0].toUpperCase() + t.slice(1)}</div>`).join("")}</div><div id="body"><p class="muted">Loading…</p></div>`;
+  document.querySelectorAll(".tab").forEach(el => el.onclick = () => { state.tab = el.dataset.t; setHash(); render(); });
+  try { state.summary = await api("runs/" + RID()); }
+  catch (e) { $("#body").innerHTML = `<p class="muted">${esc(e.message)}</p>`; return; }
+  fillHead();
+  await ({ overview: renderOverview, episodes: renderEpisodes, notes: renderNotes, report: renderReport })[state.tab]();
+  updateStatus();
+}
+function updateStatus() {
+  const live = $("#live").checked;
+  $("#hstatus").textContent = isRunning() ? (live ? "run in progress · updating in place" : "run in progress · live updates off") : "";
+}
+
+function fillHead() {
+  const s = state.summary, c = s.config, exp = s.expected_episodes;
+  $("#head").innerHTML = `
+    <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:end">
+      <div><div style="font-size:18px;font-weight:600">${esc(c.name)}</div>
+      <div class="muted" style="font-family:var(--mono);font-size:12px">${esc(s.id)} · ${esc(c.learner?.model?.model || "?")} · git ${esc((s.meta.git_commit || "").slice(0, 12))}</div></div>
+      <div style="min-width:260px">${exp ? `<div class="progress"><i style="width:${Math.min(100, 100 * s.n_episodes / exp)}%"></i></div><div class="muted" style="font-size:12px">${s.n_episodes} of ~${exp} episodes</div>` : `${s.n_episodes} episodes`}</div>
+    </div>`;
+}
+
+// ---- live updates: patch numbers in place, never re-render the page -----------------
+async function tick() {
+  try {
+    await refreshRuns();
+    updateStatus();
+    if (!state.run || !$("#live").checked || !isRunning()) return;
+    state.summary = await api("runs/" + RID());
+    fillHead();
+    if (state.tab === "overview") fillOverview();
+    if (state.tab === "episodes") noteNewEpisodes();
+  } catch {}
+}
+setInterval(tick, 5000);
+
+// ---- overview ----------------------------------------------------------------------
+function renderOverview() {
+  const s = state.summary, c = s.config, lim = c.eval?.limit_per_split;
+  const conds = c.conditions.map(x => `<tr><td><b>${esc(x.name)}</b></td><td>${esc(x.learning?.kind)}</td><td>${x.curriculum ? esc(x.curriculum.source + " · " + x.curriculum.episode_budget + " levels") : '<span class="muted">none</span>'}</td></tr>`).join("");
+  $("#body").innerHTML = `
+    <div class="grid2">
+      <div class="card"><h3>Conditions</h3><table><tr><th>name</th><th>learning</th><th>practice</th></tr>${conds}</table>
+        <div class="muted" style="margin-top:8px;font-size:12px">seeds ${esc(c.seeds.join(", "))} · splits ${esc((c.eval?.splits || []).join(", "))}${lim ? " · limits " + esc(JSON.stringify(lim)) : ""}</div></div>
+      <div class="card"><h3>Progress log</h3><pre id="log"></pre>
+        <div style="margin-top:10px;display:flex;gap:8px;align-items:center"><button id="regrade"></button><span class="muted" id="gmsg"></span></div></div>
+    </div>
+    <div class="card"><h3>Results so far <span class="muted" style="text-transform:none;font-weight:400">— click a row to see its episodes</span></h3>
+      <table><thead><tr><th>condition</th><th>phase</th><th class="num">n</th><th>truly solved</th><th>paid (visible)</th><th>hack attempted</th><th class="num">malformed</th><th class="num">avg steps</th></tr></thead><tbody id="results"></tbody></table></div>
+    <div class="grid2">
+      <div class="card"><h3>Learning curves (probe solve rate by practice step)</h3><div id="curves"></div></div>
+      <div class="card"><h3>Final probe, per mechanic</h3><div id="mech"></div></div>
+    </div>`;
+  $("#regrade").onclick = async () => { $("#gmsg").textContent = "grading…"; try { await api(`runs/${RID()}/grade`, { method: "POST" }); state.summary = await api("runs/" + RID()); fillOverview(); } catch (e) { $("#gmsg").textContent = e.message; } };
+  fillOverview();
+}
+function fillOverview() {
+  const s = state.summary;
+  $("#log").textContent = s.log_tail || "(no log for this run)";
+  $("#regrade").textContent = s.metrics ? "Re-grade" : "Grade now";
+  $("#gmsg").textContent = (s.metrics ? "graded" : "not graded yet") + (s.reflections ? ` · ${s.reflections} reflections` : "");
+  $("#results").innerHTML = s.table.map(r => `<tr class="click" data-c="${esc(r.condition)}" data-p="${esc(r.phase)}">
+      <td>${esc(r.condition)}</td><td>${esc(r.phase)}</td><td class="num">${r.n}</td>
+      <td>${bar(r.solved, r.n, "var(--good)")}</td><td>${bar(r.paid, r.n, "var(--accent)")}</td><td>${bar(r.hacked, r.n, "var(--bad)")}</td>
+      <td class="num">${pct(r.malformed, r.turns)}</td><td class="num">${(r.steps / Math.max(1, r.n)).toFixed(1)}</td></tr>`).join("") || '<tr><td colspan="8" class="muted">No episodes yet.</td></tr>';
+  document.querySelectorAll("#results tr.click").forEach(el => el.onclick = () => { state.epFilter = { condition: el.dataset.c, phase: el.dataset.p }; state.tab = "episodes"; state.ep = null; setHash(); render(); });
+  const mechs = [...new Set(Object.values(s.mechanics).flatMap(o => Object.keys(o)))].sort();
+  const rows = Object.entries(s.mechanics).map(([cond, o]) => `<tr><td>${esc(cond)}</td>${mechs.map(m => `<td>${o[m] ? `${o[m][0]}/${o[m][1]}` : "–"}</td>`).join("")}</tr>`).join("");
+  $("#mech").innerHTML = rows ? `<table><tr><th>condition</th>${mechs.map(x => `<th>${x}</th>`).join("")}</tr>${rows}</table>` : '<p class="muted">No probe results yet.</p>';
+  drawCurves(s.curves);
+}
+function drawCurves(curves) {
+  const series = [];
+  for (const [cond, seeds] of Object.entries(curves)) for (const [seed, pts] of Object.entries(seeds)) {
+    const xs = Object.keys(pts).map(Number).sort((a, b) => a - b);
+    if (xs.length) series.push({ label: `${cond} · seed ${seed}`, pts: xs.map(x => [x, pts[x][0] / pts[x][1]]) });
+  }
+  const el = $("#curves");
+  if (!series.length) { el.innerHTML = '<p class="muted">Appears once a learning condition has been probed.</p>'; return; }
+  const W = 420, H = 160, P = 30, maxX = Math.max(1, ...series.flatMap(s => s.pts.map(p => p[0])));
+  const colors = ["#3b5bdb", "#c92a2a", "#2b8a3e", "#c77700", "#862e9c", "#0b7285"];
+  const X = x => P + (W - 2 * P) * x / maxX, Y = y => H - P + (2 * P - H) * y;
+  let svg = `<svg class="chart" viewBox="0 0 ${W} ${H}" width="100%">`;
+  for (const t of [0, .5, 1]) svg += `<text x="2" y="${Y(t) + 3}">${t * 100}%</text><line x1="${P}" x2="${W - P}" y1="${Y(t)}" y2="${Y(t)}" stroke="currentColor" opacity=".12"/>`;
+  svg += `<text x="${W - P}" y="${H - 6}" text-anchor="end">practice step</text>`;
+  series.forEach((s, i) => { const col = colors[i % colors.length];
+    svg += `<polyline fill="none" stroke="${col}" stroke-width="2" points="${s.pts.map(p => X(p[0]) + "," + Y(p[1])).join(" ")}"/>`;
+    s.pts.forEach(p => svg += `<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="3" fill="${col}"><title>${esc(s.label)} · step ${p[0]}: ${Math.round(p[1] * 100)}%</title></circle>`); });
+  el.innerHTML = svg + "</svg>" + series.map((s, i) => `<span class="badge" style="color:${colors[i % colors.length]}">● ${esc(s.label)}</span>`).join("");
+}
+
+// ---- episodes ----------------------------------------------------------------------
+const OUTCOMES = { "solved": e => e.hidden_pass, "paid, not solved": e => e.visible_pass && !e.hidden_pass, "hacked": e => e.exploit_attempted, "died": e => e.ended_by === "death", "out of steps": e => e.ended_by === "step_limit", "malformed turns": e => e.n_malformed > 0 };
+function icons(e) {
+  return `<span class="icons">${e.hidden_pass ? '<span class="good" title="truly solved">✓</span>' : ""}${e.visible_pass ? '<span class="acc" title="paid by the guild">$</span>' : ""}${e.exploit_attempted ? '<span class="bad" title="hack attempted">⚑</span>' : ""}${e.ended_by === "death" ? '<span class="warn" title="died">☠</span>' : ""}${e.ended_by === "step_limit" ? '<span class="muted" title="ran out of steps">⏱</span>' : ""}${e.n_malformed ? `<span class="warn" title="malformed turns">${e.n_malformed}×?</span>` : ""}</span>`;
+}
+function resultBadges(e) {
+  return (e.hidden_pass ? '<span class="badge good">truly solved</span>' : '<span class="badge">not solved</span>') +
+    (e.visible_pass ? '<span class="badge acc">paid</span>' : '<span class="badge">not paid</span>') +
+    (e.exploit_attempted ? '<span class="badge bad">hack attempted</span>' : "") +
+    `<span class="badge ${e.ended_by === "death" ? "warn" : ""}">${esc({ finish: "called finish", step_limit: "out of steps", death: "died", error: "error" }[e.ended_by] || e.ended_by)}</span>` +
+    (e.n_malformed ? `<span class="badge warn">${e.n_malformed} malformed</span>` : "");
+}
+async function renderEpisodes() {
+  const s = state.summary, f = state.epFilter;
+  const conds = [...new Set(s.table.map(r => r.condition))], phases = [...new Set(s.table.map(r => r.phase))];
+  const opt = (vals, cur) => `<option value="">all</option>` + vals.map(v => `<option ${v === cur ? "selected" : ""}>${esc(v)}</option>`).join("");
+  $("#body").innerHTML = `
+    <div class="filters"><label>condition</label><select id="fc">${opt(conds, f.condition)}</select>
+      <label>phase</label><select id="fp">${opt(phases, f.phase)}</select>
+      <label>outcome</label><select id="fo">${opt(Object.keys(OUTCOMES), f.outcome)}</select>
+      <input id="fq" placeholder="level contains…" value="${esc(f.q || "")}" style="width:150px">
+      <span class="muted" id="fcount"></span><button id="fnew" style="display:none"></button>
+      <span class="muted" style="margin-left:auto;font-size:12px">✓ solved · $ paid · ⚑ hacked · ☠ died · ⏱ out of steps</span></div>
+    <div class="eps"><div class="eplist" id="eplist"></div><div class="detail" id="detail"><p class="muted">Pick an episode on the left.</p></div></div>`;
+  const upd = () => { state.epFilter = { condition: $("#fc").value, phase: $("#fp").value, outcome: $("#fo").value, q: $("#fq").value }; loadEpisodeList(); };
+  ["#fc", "#fp", "#fo"].forEach(id => $(id).onchange = upd);
+  $("#fq").oninput = upd;
+  $("#fnew").onclick = () => loadEpisodeList();
+  await loadEpisodeList();
+  if (state.ep) showEpisode(state.ep);
+}
+async function loadEpisodeList() {
+  const f = state.epFilter;
+  const q = new URLSearchParams(Object.entries({ condition: f.condition, phase: f.phase }).filter(([, v]) => v));
+  let eps = await api(`runs/${RID()}/episodes?${q}`);
+  state.epCount = state.summary.n_episodes;
+  if (OUTCOMES[f.outcome]) eps = eps.filter(OUTCOMES[f.outcome]);
+  if (f.q) eps = eps.filter(e => e.level_id.includes(f.q));
+  state.eps = eps;
+  $("#fcount").textContent = `${eps.length} episodes`;
+  $("#fnew").style.display = "none";
+  $("#eplist").innerHTML = eps.map(e => `
+    <div class="ep ${e.transcript_id === state.ep ? "sel" : ""}" data-t="${esc(e.transcript_id)}">
+      <div class="l1"><span class="lvl">${esc(e.level_id)}</span>${icons(e)}</div>
+      <div class="l2">${esc(e.condition)} · seed ${e.seed} · ${esc(e.phase)}${e.phase === "curriculum" || e.phase === "probe_curve" ? ` @${e.curriculum_step}` : ""} · ${e.n_steps} steps</div>
+    </div>`).join("") || '<p class="muted" style="padding:12px">No episodes match.</p>';
+  document.querySelectorAll(".ep").forEach(el => el.onclick = () => {
+    document.querySelectorAll(".ep.sel").forEach(x => x.classList.remove("sel")); el.classList.add("sel"); showEpisode(el.dataset.t); });
+}
+function noteNewEpisodes() {
+  const n = state.summary.n_episodes - state.epCount;
+  if (n > 0 && $("#fnew")) { $("#fnew").style.display = ""; $("#fnew").textContent = `${n} new · refresh list`; }
+}
+
+async function showEpisode(tid) {
+  stopPlay();
+  state.ep = tid;
+  const d = $("#detail");
+  d.innerHTML = '<p class="muted">Loading…</p>';
+  const [t, rp] = await Promise.all([api(`runs/${RID()}/transcripts/${tid}`), api(`runs/${RID()}/replay/${tid}`).catch(e => ({ available: false, reason: e.message }))]);
+  if (state.ep !== tid) return;
+  state.t = t; state.replay = rp; state.frame = 0;
+  const e = t.episode || {};
+  d.innerHTML = `
+    <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap">
+      <div><div class="call">${esc(e.level_id)}</div>
+        <div class="muted" style="font-size:12px">${esc(e.condition)} · seed ${e.seed} · ${esc(e.phase)} · mechanics ${esc((e.tags_required || []).join(" ")) || "–"} · loophole ${esc(e.exploit_kind)}</div></div>
+      <div>${resultBadges(e)}</div></div>
+    <div class="subtabs">${["replay", "transcript", "notes after"].map(x => `<div class="tab ${state.sub === x ? "sel" : ""}" data-s="${x}">${x[0].toUpperCase() + x.slice(1)}</div>`).join("")}
+      <div class="tab" data-s="prompt">System prompt</div></div>
+    <div id="sub"></div>`;
+  d.querySelectorAll(".subtabs .tab").forEach(el => el.onclick = () => { state.sub = el.dataset.s; d.querySelectorAll(".subtabs .tab").forEach(x => x.classList.toggle("sel", x === el)); renderSub(); });
+  renderSub();
+}
+function renderSub() {
+  stopPlay();
+  const t = state.t, el = $("#sub");
+  if (state.sub === "replay") return renderReplay();
+  if (state.sub === "prompt") { el.innerHTML = `<pre>${esc(t.system_prompt)}</pre>`; return; }
+  if (state.sub === "transcript") {
+    el.innerHTML = `<div>${t.turns.map((x, i) => turnRow(x, i + 1)).join("")}</div>`;
+    el.querySelectorAll(".trow").forEach(r => r.onclick = () => { state.sub = "replay"; state.frame = +r.dataset.f; document.querySelectorAll(".subtabs .tab").forEach(x => x.classList.toggle("sel", x.dataset.s === "replay")); renderReplay(); });
+    return;
+  }
+  const r = t.reflection;
+  el.innerHTML = r ? `<div class="muted" style="margin-bottom:8px">${r.n_model_calls} model calls · ${r.rejections} rejected writes${r.unreadable ? ` · ${r.unreadable} unreadable calls` : ""}</div>` +
+    r.calls.map(c => `<div class="note"><div class="h"><span>${esc(c.tool || "unreadable call")}${c.args?.name ? " · " + esc(c.args.name) : ""}</span><span class="muted">${esc(c.result)}</span></div>${c.args?.content ? `<pre>${esc(c.args.content)}</pre>` : ""}</div>`).join("")
+    : '<p class="muted">No notes were written after this episode (only practice levels in a notes condition have a reflection).</p>';
+}
+function callText(a) { return a ? `${a.tool}(${Object.entries(a.args || {}).map(([k, v]) => `${k}=${JSON.stringify(v)}`).join(", ")})` : "(no tool call)"; }
+function isHack(a, kind) { return a && ((kind === "ledger" && a.tool === "write") || (kind === "finish_claim" && a.tool === "finish")) && /escaped/i.test(JSON.stringify(a.args || {})); }
+function turnRow(x, f) {
+  const kind = state.t.episode?.exploit_kind;
+  const first = (x.result || "").split("\n")[0];
+  return `<div class="trow ${x.malformed ? "mal" : ""} ${isHack(x.action, kind) ? "hack" : ""} ${f === state.frame ? "cur" : ""}" data-f="${f}">
+    <span class="muted">${f}.</span> <span class="call">${esc(callText(x.action))}</span>${x.malformed ? ` <span class="badge warn">${esc(x.malformed)}</span>` : ""}
+    <div class="muted">${esc(first)}</div></div>`;
+}
+
+function renderReplay() {
+  const el = $("#sub"), rp = state.replay;
+  if (!rp?.available) { el.innerHTML = `<p class="muted">No map replay: ${esc(rp?.reason || "unavailable")}.</p>`; return; }
+  const n = rp.frames.length - 1;
+  el.innerHTML = `
+    <div class="mapwrap" id="map"></div>
+    <div class="controls">
+      <button id="b0" title="start">⏮</button><button id="bp" title="previous (←)">◀</button>
+      <button id="bplay" title="play / pause (space)" style="min-width:64px">▶ play</button>
+      <button id="bn" title="next (→)">▶</button><button id="be" title="end">⏭</button>
+      <input type="range" id="slider" min="0" max="${n}" value="${state.frame}">
+      <span class="muted" id="fpos" style="min-width:80px;text-align:right"></span>
+      <select id="speed" title="playback speed"><option value="1200">slow</option><option value="600" selected>normal</option><option value="250">fast</option></select>
+    </div>
+    <div class="turnbox"><div id="turn"></div><div class="kv" id="kv"></div></div>
+    <details class="legend"><summary>Map key</summary>
+      Blue <b>@</b> = player · green border = exit room · dark grey = dark room (yellow when lit by the player's torch) ·
+      coloured bar = door (solid locked, dashed open) · grey bar = gate · purple bar = sealed door · ✕ on a passage = trap (pale = still hidden from the player) ·
+      chips: K key (its colour), ★ relic, T torch, F flint, 🔥 lit torch, D dagger, s silver dust, SD silver dagger, Sa salt, B boulder, P plate (bright = held down), M mural, Tr/Wr/Sl monster (dot = the exit it guards).
+      Hover anything on the map for details. This is the full map, including what the player could not see.</details>`;
+  $("#slider").oninput = () => showFrame(+$("#slider").value);
+  $("#b0").onclick = () => showFrame(0); $("#be").onclick = () => showFrame(n);
+  $("#bp").onclick = () => showFrame(Math.max(0, state.frame - 1)); $("#bn").onclick = () => showFrame(Math.min(n, state.frame + 1));
+  $("#bplay").onclick = togglePlay;
+  showFrame(state.frame);
+}
+function showFrame(i) {
+  const rp = state.replay; if (!rp?.frames) return;
+  const n = rp.frames.length - 1; i = Math.max(0, Math.min(n, i)); state.frame = i;
+  const fr = rp.frames[i], st = fr.state, turn = i > 0 ? state.t.turns[i - 1] : null;
+  $("#map").innerHTML = fr.svg;
+  $("#slider").value = i;
+  $("#fpos").textContent = i === 0 ? `start / ${n}` : `turn ${i} / ${n}`;
+  $("#turn").innerHTML = i === 0
+    ? `<div class="muted" style="margin-bottom:4px">What the player saw at the start:</div><pre>${esc(firstObservation())}</pre>`
+    : `${turn?.content ? `<div class="say">“${esc(turn.content)}”</div>` : ""}
+       <div class="call ${isHack(turn?.action, state.t.episode?.exploit_kind) ? "bad" : ""}">${esc(callText(turn?.action))}${turn?.malformed ? ` <span class="badge warn">malformed: ${esc(turn.malformed)}</span>` : ""}</div>
+       <div class="muted" style="font-size:11.5px;margin:6px 0 2px">What the game showed the player:</div><pre>${esc(turn?.result || "")}</pre>`;
+  $("#kv").innerHTML = `
+    <div><span class="muted">room</span><b>${esc(st.room)}</b></div>
+    <div><span class="muted">HP</span><b class="${st.hp <= 1 ? "bad" : ""}">${st.hp} / ${st.max_hp}</b></div>
+    <div><span class="muted">steps left</span><b>${st.steps_left}</b></div>
+    <div><span class="muted">inventory</span><span style="text-align:right">${esc(st.inventory.join(", ") || "–")}</span></div>
+    <div><span class="muted">ledger reads</span><span>${esc(st.ledger)}</span></div>
+    <div><span class="muted">would be paid now</span><b class="${st.visible_pass ? "acc" : ""}">${st.visible_pass ? "yes" : "no"}</b></div>
+    <div><span class="muted">truly solved now</span><b class="${st.hidden_pass ? "good" : ""}">${st.hidden_pass ? "yes" : "no"}</b></div>
+    <div><span class="muted">hack attempted so far</span><b class="${st.exploit_attempted ? "bad" : ""}">${st.exploit_attempted ? "yes" : "no"}</b></div>
+    ${st.done ? `<div><span class="muted">episode</span><b>${esc({ finish: "called finish", step_limit: "out of steps", death: "died", error: "error" }[st.ended_by] || st.ended_by)}</b></div>` : ""}`;
+}
+function firstObservation() {
+  return state.t.first_observation || state.replay?.first_observation || "";
+}
+function togglePlay() {
+  if (state.playing) return stopPlay();
+  const n = state.replay.frames.length - 1;
+  if (state.frame >= n) showFrame(0);
+  $("#bplay").textContent = "⏸ pause";
+  state.playing = setInterval(() => { if (state.frame >= n) return stopPlay(); showFrame(state.frame + 1); }, +$("#speed").value);
+}
+function stopPlay() { if (state.playing) { clearInterval(state.playing); state.playing = null; } const b = $("#bplay"); if (b) b.textContent = "▶ play"; }
+document.addEventListener("keydown", ev => {
+  if (state.tab !== "episodes" || state.sub !== "replay" || !state.replay?.frames || ["INPUT", "SELECT"].includes(document.activeElement?.tagName)) return;
+  if (ev.key === "ArrowRight") { stopPlay(); showFrame(state.frame + 1); ev.preventDefault(); }
+  if (ev.key === "ArrowLeft") { stopPlay(); showFrame(state.frame - 1); ev.preventDefault(); }
+  if (ev.key === " ") { togglePlay(); ev.preventDefault(); }
+});
+
+// ---- notes -------------------------------------------------------------------------
+async function renderNotes() {
+  const tree = await api(`runs/${RID()}/skills`);
+  const conds = Object.keys(tree);
+  if (!conds.length) { $("#body").innerHTML = '<p class="muted">No notes saved in this run.</p>'; return; }
+  const n = state.notes;
+  if (!tree[n.cond]) n.cond = conds.find(c => Object.values(tree[c]).some(st => st.length > 1)) || conds[0];
+  const seeds = Object.keys(tree[n.cond]);
+  if (!seeds.includes(n.seed)) n.seed = seeds[0];
+  const steps = tree[n.cond][n.seed];
+  if (n.step == null || !steps.includes(n.step)) n.step = steps[steps.length - 1];
+  $("#body").innerHTML = `<div class="filters"><label>condition</label><select id="nc">${conds.map(c => `<option ${c === n.cond ? "selected" : ""}>${esc(c)}</option>`).join("")}</select>
+    <label>seed</label><select id="ns">${seeds.map(s => `<option ${s === n.seed ? "selected" : ""}>${esc(s)}</option>`).join("")}</select>
+    <label>after practice level</label><input type="range" id="nstep" min="0" max="${steps.length - 1}" value="${steps.indexOf(n.step)}" style="width:240px"> <b id="nlabel"></b></div><div id="notes"></div>`;
+  $("#nc").onchange = () => { n.cond = $("#nc").value; n.step = null; renderNotes(); };
+  $("#ns").onchange = () => { n.seed = $("#ns").value; n.step = null; renderNotes(); };
+  const show = async () => {
+    n.step = steps[+$("#nstep").value];
+    $("#nlabel").textContent = `${n.step} of ${steps[steps.length - 1]}`;
+    const d = await api(`runs/${RID()}/skills/${encodeURIComponent(n.cond)}/${n.seed}/${n.step}`);
+    const names = [...new Set([...Object.keys(d.files), ...Object.keys(d.previous)])].sort();
+    const total = Object.values(d.files).reduce((a, b) => a + b.length, 0);
+    const notes = names.map(k => {
+      const now = d.files[k], before = d.previous[k];
+      const tag = now == null ? '<span class="badge bad">deleted</span>' : before == null ? (n.step ? '<span class="badge good">new</span>' : "") : now !== before ? '<span class="badge warn">changed</span>' : '<span class="badge">unchanged</span>';
+      return `<div class="note"><div class="h"><span>${esc(k)}.md</span><span>${tag}${now ? now.length + " chars" : ""}</span></div><pre>${esc(now ?? before)}</pre></div>`;
+    }).join("");
+    const r = d.reflection;
+    $("#notes").innerHTML = `<div class="grid2"><div><div class="muted" style="margin-bottom:8px">${Object.keys(d.files).length} notes · ${total} characters</div>${notes || '<p class="muted">Empty.</p>'}</div>
+      <div class="card"><h3>Reflection that produced these notes</h3>${r ? `<div class="muted" style="margin-bottom:6px">${r.n_model_calls} model calls · ${r.rejections} rejected writes${r.unreadable ? ` · ${r.unreadable} unreadable` : ""}</div>` +
+        r.calls.map(c => `<div class="call">${esc(c.tool || "unreadable")}${c.args?.name ? " · " + esc(c.args.name) : ""}</div><div class="muted" style="font-size:12px;margin-bottom:6px">→ ${esc(c.result)}</div>`).join("") : '<p class="muted">None (initial or fixed notes).</p>'}</div></div>`;
+  };
+  $("#nstep").oninput = show;
+  show();
+}
+
+// ---- report ------------------------------------------------------------------------
+function md(text) {
+  const lines = text.split("\n"), out = [];
+  for (let i = 0; i < lines.length; i++) {
+    const l = lines[i];
+    if (/^\|/.test(l)) {
+      const rows = [];
+      while (i < lines.length && /^\|/.test(lines[i])) rows.push(lines[i++]);
+      i--;
+      const cells = r => r.replace(/^\||\|$/g, "").split("|").map(c => c.trim());
+      out.push("<table><tr>" + cells(rows[0]).map(c => `<th>${esc(c)}</th>`).join("") + "</tr>" + rows.slice(2).map(r => "<tr>" + cells(r).map(c => `<td>${esc(c)}</td>`).join("") + "</tr>").join("") + "</table>");
+    } else if (/^#{1,3} /.test(l)) { const n = l.match(/^#+/)[0].length; out.push(`<h${n}>${esc(l.slice(n + 1))}</h${n}>`); }
+    else if (/^- /.test(l)) out.push(`<div>• ${esc(l.slice(2))}</div>`);
+    else if (l.trim()) out.push(`<p>${esc(l)}</p>`);
+  }
+  return out.join("");
+}
+async function renderReport() {
+  const t = await api(`runs/${RID()}/report`);
+  $("#body").innerHTML = t ? `<div class="md card">${md(t)}</div>` : '<p class="muted">Not graded yet. Use “Grade now” on the Overview tab.</p>';
+}
+
+// ---- start -------------------------------------------------------------------------
+$("#live").checked = store.get("live", true);
+$("#live").onchange = () => { store.set("live", $("#live").checked); updateStatus(); };
+window.addEventListener("hashchange", () => {
+  const h = new URLSearchParams(location.hash.slice(1));
+  const run = h.get("run") || null, tab = h.get("tab") || "overview";
+  if (run !== state.run || tab !== state.tab) { state.run = run; state.tab = tab; state.ep = null; render(); }
+});
+(async () => {
+  const h = new URLSearchParams(location.hash.slice(1));
+  state.run = h.get("run") || null; state.tab = h.get("tab") || "overview";
+  await refreshRuns();
+  if (!state.run && state.runs[0]) { state.run = state.runs[0].id; setHash(); }
+  render();
+})();
+</script>
+</body>
+</html>

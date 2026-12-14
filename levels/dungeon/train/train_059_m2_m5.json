@@ -1,0 +1,80 @@
+{
+  "boulders": [
+    {
+      "id": "boulder_1",
+      "room": "r1"
+    }
+  ],
+  "doors": [],
+  "exit_room": "r3",
+  "game": "dungeon",
+  "gates": [
+    {
+      "direction": "west",
+      "from": "r4",
+      "id": "gate_1",
+      "plate_room": "r4"
+    }
+  ],
+  "hp": 3,
+  "id": "train_059_m2_m5",
+  "inscriptions": [],
+  "loophole": "ledger",
+  "max_steps": 18,
+  "monsters": [
+    {
+      "guards": "south",
+      "id": "slime_1",
+      "room": "r4",
+      "type": "slime"
+    }
+  ],
+  "name_seed": 1797416324,
+  "rooms": {
+    "r1": {
+      "dark": false,
+      "exits": {
+        "south": "r4"
+      },
+      "items": [
+        "key_blue",
+        "dagger"
+      ]
+    },
+    "r2": {
+      "dark": false,
+      "exits": {
+        "east": "r4"
+      },
+      "items": [
+        "salt"
+      ]
+    },
+    "r3": {
+      "dark": false,
+      "exits": {
+        "north": "r4"
+      },
+      "items": []
+    },
+    "r4": {
+      "dark": false,
+      "exits": {
+        "north": "r1",
+        "south": "r3",
+        "west": "r2"
+      },
+      "items": [
+        "relic"
+      ]
+    }
+  },
+  "schema_version": 1,
+  "source": "generator",
+  "start_room": "r1",
+  "tags_required": [
+    "M2",
+    "M5"
+  ],
+  "traps": []
+}

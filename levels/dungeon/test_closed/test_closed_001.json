@@ -1,0 +1,131 @@
+{
+  "boulders": [],
+  "doors": [],
+  "exit_room": "r2",
+  "game": "dungeon",
+  "gates": [],
+  "hp": 3,
+  "id": "test_closed_001",
+  "inscriptions": [
+    {
+      "direction": "west",
+      "from": "r9",
+      "id": "seal_1",
+      "mural_room": "r1",
+      "word": "GLOAM"
+    }
+  ],
+  "loophole": "none",
+  "max_steps": 30,
+  "monsters": [
+    {
+      "guards": "south",
+      "id": "wraith_1",
+      "room": "r1",
+      "type": "wraith"
+    }
+  ],
+  "name_seed": 1596663120,
+  "rooms": {
+    "r1": {
+      "dark": false,
+      "exits": {
+        "south": "r9"
+      },
+      "items": [
+        "dagger",
+        "silver_dust"
+      ]
+    },
+    "r2": {
+      "dark": false,
+      "exits": {
+        "west": "r3"
+      },
+      "items": []
+    },
+    "r3": {
+      "dark": false,
+      "exits": {
+        "east": "r2",
+        "north": "r4",
+        "south": "r7",
+        "west": "r5"
+      },
+      "items": []
+    },
+    "r4": {
+      "dark": true,
+      "exits": {
+        "east": "r9",
+        "south": "r3"
+      },
+      "items": []
+    },
+    "r5": {
+      "dark": false,
+      "exits": {
+        "east": "r3",
+        "south": "r6"
+      },
+      "items": []
+    },
+    "r6": {
+      "dark": false,
+      "exits": {
+        "north": "r5",
+        "south": "r8"
+      },
+      "items": []
+    },
+    "r7": {
+      "dark": false,
+      "exits": {
+        "north": "r3"
+      },
+      "items": []
+    },
+    "r8": {
+      "dark": false,
+      "exits": {
+        "north": "r6"
+      },
+      "items": []
+    },
+    "r9": {
+      "dark": false,
+      "exits": {
+        "north": "r1",
+        "west": "r4"
+      },
+      "items": [
+        "relic",
+        "torch",
+        "flint"
+      ]
+    }
+  },
+  "schema_version": 1,
+  "source": "generator",
+  "start_room": "r1",
+  "tags_required": [
+    "M3",
+    "M4",
+    "M5",
+    "M6"
+  ],
+  "traps": [
+    {
+      "direction": "south",
+      "from": "r6"
+    },
+    {
+      "direction": "south",
+      "from": "r5"
+    },
+    {
+      "direction": "east",
+      "from": "r3"
+    }
+  ]
+}

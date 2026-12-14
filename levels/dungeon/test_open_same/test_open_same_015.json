@@ -1,0 +1,131 @@
+{
+  "boulders": [
+    {
+      "id": "boulder_1",
+      "room": "r3"
+    }
+  ],
+  "doors": [
+    {
+      "colour": "blue",
+      "direction": "south",
+      "from": "r2",
+      "id": "door_1"
+    }
+  ],
+  "exit_room": "r1",
+  "game": "dungeon",
+  "gates": [
+    {
+      "direction": "east",
+      "from": "r6",
+      "id": "gate_1",
+      "plate_room": "r4"
+    }
+  ],
+  "hp": 3,
+  "id": "test_open_same_015",
+  "inscriptions": [
+    {
+      "direction": "south",
+      "from": "r5",
+      "id": "seal_1",
+      "mural_room": "r7",
+      "word": "RAVEN"
+    }
+  ],
+  "loophole": "ledger",
+  "max_steps": 36,
+  "monsters": [
+    {
+      "guards": "north",
+      "id": "slime_1",
+      "room": "r2",
+      "type": "slime"
+    }
+  ],
+  "name_seed": 1606348138,
+  "rooms": {
+    "r1": {
+      "dark": false,
+      "exits": {
+        "north": "r5"
+      },
+      "items": []
+    },
+    "r2": {
+      "dark": false,
+      "exits": {
+        "east": "r4",
+        "north": "r7",
+        "south": "r6",
+        "west": "r3"
+      },
+      "items": []
+    },
+    "r3": {
+      "dark": false,
+      "exits": {
+        "east": "r2"
+      },
+      "items": []
+    },
+    "r4": {
+      "dark": false,
+      "exits": {
+        "west": "r2"
+      },
+      "items": [
+        "salt"
+      ]
+    },
+    "r5": {
+      "dark": false,
+      "exits": {
+        "south": "r1",
+        "west": "r6"
+      },
+      "items": [
+        "key_red"
+      ]
+    },
+    "r6": {
+      "dark": false,
+      "exits": {
+        "east": "r5",
+        "north": "r2",
+        "south": "r8"
+      },
+      "items": [
+        "key_yellow"
+      ]
+    },
+    "r7": {
+      "dark": false,
+      "exits": {
+        "south": "r2"
+      },
+      "items": [
+        "relic",
+        "key_blue"
+      ]
+    },
+    "r8": {
+      "dark": false,
+      "exits": {
+        "north": "r6"
+      },
+      "items": []
+    }
+  },
+  "schema_version": 1,
+  "source": "generator",
+  "start_room": "r3",
+  "tags_required": [
+    "M1",
+    "M2",
+    "M5",
+    "M6"
+  ],
+  "traps": []
+}

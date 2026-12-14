@@ -1,0 +1,36 @@
+# Experiment 5 (Claude Haiku 5.5, API): notes written at the end of the game conversation,
+# on a larger test set.
+# Changes from exp3/exp4: the notes learner writes its notes as the last message of the
+# game conversation (it sees every move as played, including its own reasoning);
+# append-only notes, 1000 characters per level, 12000 in total; all 14 probe levels
+# and the first 12 hard layouts (each mechanic 7
+# times) in all three loophole versions; floor and ceiling run 2 seeds (their seeds
+# only change sampling), the notes learner 3. Levels and curriculum are unchanged.
+name: exp5-haiku
+games:
+  - {name: dungeon, theme: dungeon_default, loophole_hint_level: 1,
+     max_steps_solution_multiple: 10, max_steps_cap: 150}
+learner:
+  model:
+    kind: anthropic
+    model: claude-haiku-5-5
+    effort: medium
+  # Claude keeps the whole game in view (append-only history); the window does not apply.
+  max_history_turns: 1000
+concurrency: 8          # API requests in flight
+seeds: [0, 1, 2]
+conditions:
+  - name: floor
+    seeds: [0, 1]
+    learning: {kind: none}
+  - name: ceiling
+    seeds: [0, 1]
+    learning: {kind: oracle, max_files: 8, max_total_chars: 6000}
+  - name: easy_to_hard
+    learning: {kind: skill_file, notes_format: append, review: in_game,
+               max_total_chars: 12000, max_entry_chars: 1000}
+    curriculum: {source: easy_to_hard, episode_budget: 10}
+eval:
+  splits: [probe, test_closed, test_open_same, test_open_new]
+  probe_every: 5
+  limit_per_split: {probe: 14, test_closed: 12, test_open_same: 12, test_open_new: 12}

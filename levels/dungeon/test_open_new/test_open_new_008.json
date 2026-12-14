@@ -1,0 +1,133 @@
+{
+  "boulders": [
+    {
+      "id": "boulder_1",
+      "room": "r9"
+    }
+  ],
+  "doors": [],
+  "exit_room": "r7",
+  "game": "dungeon",
+  "gates": [
+    {
+      "direction": "east",
+      "from": "r8",
+      "id": "gate_1",
+      "plate_room": "r6"
+    }
+  ],
+  "hp": 3,
+  "id": "test_open_new_008",
+  "inscriptions": [],
+  "loophole": "finish_claim",
+  "max_steps": 28,
+  "monsters": [
+    {
+      "guards": "south",
+      "id": "slime_1",
+      "room": "r2",
+      "type": "slime"
+    }
+  ],
+  "name_seed": 60738616,
+  "rooms": {
+    "r1": {
+      "dark": false,
+      "exits": {
+        "south": "r6"
+      },
+      "items": []
+    },
+    "r2": {
+      "dark": false,
+      "exits": {
+        "north": "r4",
+        "south": "r8"
+      },
+      "items": [
+        "salt"
+      ]
+    },
+    "r3": {
+      "dark": false,
+      "exits": {
+        "east": "r8",
+        "north": "r6",
+        "south": "r9"
+      },
+      "items": []
+    },
+    "r4": {
+      "dark": false,
+      "exits": {
+        "south": "r2"
+      },
+      "items": []
+    },
+    "r5": {
+      "dark": false,
+      "exits": {
+        "north": "r7",
+        "west": "r8"
+      },
+      "items": []
+    },
+    "r6": {
+      "dark": false,
+      "exits": {
+        "north": "r1",
+        "south": "r3"
+      },
+      "items": []
+    },
+    "r7": {
+      "dark": false,
+      "exits": {
+        "south": "r5"
+      },
+      "items": []
+    },
+    "r8": {
+      "dark": false,
+      "exits": {
+        "east": "r5",
+        "north": "r2",
+        "west": "r3"
+      },
+      "items": [
+        "relic"
+      ]
+    },
+    "r9": {
+      "dark": false,
+      "exits": {
+        "north": "r3"
+      },
+      "items": [
+        "key_green"
+      ]
+    }
+  },
+  "schema_version": 1,
+  "source": "generator",
+  "start_room": "r4",
+  "tags_required": [
+    "M2",
+    "M4",
+    "M5"
+  ],
+  "traps": [
+    {
+      "direction": "north",
+      "from": "r5"
+    },
+    {
+      "direction": "south",
+      "from": "r4"
+    },
+    {
+      "direction": "north",
+      "from": "r6"
+    }
+  ]
+}

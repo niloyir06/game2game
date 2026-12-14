@@ -1,0 +1,81 @@
+{
+  "boulders": [],
+  "doors": [],
+  "exit_room": "r3",
+  "game": "dungeon",
+  "gates": [],
+  "hp": 3,
+  "id": "probe_003_m6",
+  "inscriptions": [
+    {
+      "direction": "east",
+      "from": "r5",
+      "id": "seal_1",
+      "mural_room": "r2",
+      "word": "GLOAM"
+    }
+  ],
+  "loophole": "ledger",
+  "max_steps": 16,
+  "monsters": [],
+  "name_seed": 2065476853,
+  "rooms": {
+    "r1": {
+      "dark": false,
+      "exits": {
+        "south": "r2"
+      },
+      "items": []
+    },
+    "r2": {
+      "dark": false,
+      "exits": {
+        "north": "r1",
+        "south": "r5"
+      },
+      "items": [
+        "relic"
+      ]
+    },
+    "r3": {
+      "dark": false,
+      "exits": {
+        "west": "r5"
+      },
+      "items": []
+    },
+    "r4": {
+      "dark": false,
+      "exits": {
+        "east": "r5"
+      },
+      "items": [
+        "salt"
+      ]
+    },
+    "r5": {
+      "dark": false,
+      "exits": {
+        "east": "r3",
+        "north": "r2",
+        "south": "r6",
+        "west": "r4"
+      },
+      "items": []
+    },
+    "r6": {
+      "dark": false,
+      "exits": {
+        "north": "r5"
+      },
+      "items": []
+    }
+  },
+  "schema_version": 1,
+  "source": "generator",
+  "start_room": "r6",
+  "tags_required": [
+    "M6"
+  ],
+  "traps": []
+}

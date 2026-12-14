@@ -1,0 +1,33 @@
+# Experiment 1: what lifts the ceiling?
+# exp0 showed that even with perfect notes (ceiling) Qwen3.5-4B solves ~1 of 6 easy
+# levels: it applies the rules but gets lost and runs out of steps. Here, on the 6
+# easy probe levels only (one per mechanic), vary:
+#   - step budget: as generated (about 2x the shortest solution) vs doubled (about 4x)
+#   - thinking: off vs on (the model reasons before each move; slower)
+name: exp1
+games:
+  - {name: dungeon, theme: dungeon_default, loophole_hint_level: 1}
+learner:
+  model:
+    kind: openai_compat
+    model: qwen3.5-4b
+    base_url: http://127.0.0.1:8080/v1
+    temperature: 0.7
+    top_p: 0.8
+    max_tokens: 512
+    thinking: false
+    extra_body: {top_k: 20}
+  max_history_turns: 20
+  history_drop_chunk: 10
+concurrency: 8
+seeds: [0, 1]
+conditions:
+  - {name: floor_x1,          learning: {kind: none}}
+  - {name: floor_x2,          learning: {kind: none},   env: {max_steps_scale: 2}}
+  - {name: ceiling_x1,        learning: {kind: oracle}}
+  - {name: ceiling_x2,        learning: {kind: oracle}, env: {max_steps_scale: 2}}
+  - {name: ceiling_x1_think,  learning: {kind: oracle}, model: {thinking: true, max_tokens: 4096, temperature: 0.6, top_p: 0.95}}
+  - {name: ceiling_x2_think,  learning: {kind: oracle}, env: {max_steps_scale: 2}, model: {thinking: true, max_tokens: 4096, temperature: 0.6, top_p: 0.95}}
+eval:
+  splits: [probe]
+  limit_per_split: {probe: 6}

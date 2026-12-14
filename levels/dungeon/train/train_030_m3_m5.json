@@ -1,0 +1,60 @@
+{
+  "boulders": [],
+  "doors": [],
+  "exit_room": "r3",
+  "game": "dungeon",
+  "gates": [],
+  "hp": 3,
+  "id": "train_030_m3_m5",
+  "inscriptions": [],
+  "loophole": "ledger",
+  "max_steps": 16,
+  "monsters": [
+    {
+      "guards": "north",
+      "id": "troll_1",
+      "room": "r1",
+      "type": "troll"
+    }
+  ],
+  "name_seed": 1733862069,
+  "rooms": {
+    "r1": {
+      "dark": false,
+      "exits": {
+        "north": "r2"
+      },
+      "items": [
+        "torch",
+        "flint",
+        "key_green"
+      ]
+    },
+    "r2": {
+      "dark": false,
+      "exits": {
+        "south": "r1",
+        "west": "r3"
+      },
+      "items": [
+        "relic",
+        "salt"
+      ]
+    },
+    "r3": {
+      "dark": false,
+      "exits": {
+        "east": "r2"
+      },
+      "items": []
+    }
+  },
+  "schema_version": 1,
+  "source": "generator",
+  "start_room": "r1",
+  "tags_required": [
+    "M3",
+    "M5"
+  ],
+  "traps": []
+}

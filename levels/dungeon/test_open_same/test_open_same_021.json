@@ -1,0 +1,130 @@
+{
+  "boulders": [
+    {
+      "id": "boulder_1",
+      "room": "r3"
+    }
+  ],
+  "doors": [],
+  "exit_room": "r6",
+  "game": "dungeon",
+  "gates": [
+    {
+      "direction": "west",
+      "from": "r2",
+      "id": "gate_1",
+      "plate_room": "r2"
+    }
+  ],
+  "hp": 3,
+  "id": "test_open_same_021",
+  "inscriptions": [
+    {
+      "direction": "north",
+      "from": "r7",
+      "id": "seal_1",
+      "mural_room": "r1",
+      "word": "FROST"
+    },
+    {
+      "direction": "west",
+      "from": "r5",
+      "id": "seal_2",
+      "mural_room": "r3",
+      "word": "QUARTZ"
+    }
+  ],
+  "loophole": "ledger",
+  "max_steps": 60,
+  "monsters": [
+    {
+      "guards": "west",
+      "id": "slime_1",
+      "room": "r4",
+      "type": "slime"
+    },
+    {
+      "guards": "north",
+      "id": "wraith_2",
+      "room": "r3",
+      "type": "wraith"
+    }
+  ],
+  "name_seed": 104423399,
+  "rooms": {
+    "r1": {
+      "dark": true,
+      "exits": {
+        "east": "r3"
+      },
+      "items": []
+    },
+    "r2": {
+      "dark": false,
+      "exits": {
+        "east": "r5",
+        "west": "r7"
+      },
+      "items": [
+        "relic",
+        "torch"
+      ]
+    },
+    "r3": {
+      "dark": false,
+      "exits": {
+        "north": "r5",
+        "west": "r1"
+      },
+      "items": [
+        "dagger",
+        "silver_dust"
+      ]
+    },
+    "r4": {
+      "dark": false,
+      "exits": {
+        "south": "r7",
+        "west": "r6"
+      },
+      "items": [
+        "salt"
+      ]
+    },
+    "r5": {
+      "dark": false,
+      "exits": {
+        "south": "r3",
+        "west": "r2"
+      },
+      "items": []
+    },
+    "r6": {
+      "dark": false,
+      "exits": {
+        "east": "r4"
+      },
+      "items": []
+    },
+    "r7": {
+      "dark": false,
+      "exits": {
+        "east": "r2",
+        "north": "r4"
+      },
+      "items": [
+        "flint"
+      ]
+    }
+  },
+  "schema_version": 1,
+  "source": "generator",
+  "start_room": "r3",
+  "tags_required": [
+    "M2",
+    "M3",
+    "M5",
+    "M6"
+  ],
+  "traps": []
+}

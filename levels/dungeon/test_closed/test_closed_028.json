@@ -1,0 +1,141 @@
+{
+  "boulders": [
+    {
+      "id": "boulder_1",
+      "room": "r5"
+    }
+  ],
+  "doors": [],
+  "exit_room": "r11",
+  "game": "dungeon",
+  "gates": [
+    {
+      "direction": "north",
+      "from": "r8",
+      "id": "gate_1",
+      "plate_room": "r2"
+    }
+  ],
+  "hp": 3,
+  "id": "test_closed_028",
+  "inscriptions": [
+    {
+      "direction": "east",
+      "from": "r1",
+      "id": "seal_1",
+      "mural_room": "r2",
+      "word": "RAVEN"
+    }
+  ],
+  "loophole": "none",
+  "max_steps": 40,
+  "monsters": [],
+  "name_seed": 292426028,
+  "rooms": {
+    "r1": {
+      "dark": false,
+      "exits": {
+        "east": "r8",
+        "north": "r5",
+        "south": "r2"
+      },
+      "items": [
+        "dagger"
+      ]
+    },
+    "r10": {
+      "dark": false,
+      "exits": {
+        "south": "r5"
+      },
+      "items": [
+        "relic"
+      ]
+    },
+    "r11": {
+      "dark": false,
+      "exits": {
+        "south": "r3"
+      },
+      "items": []
+    },
+    "r2": {
+      "dark": false,
+      "exits": {
+        "north": "r1"
+      },
+      "items": [
+        "flint"
+      ]
+    },
+    "r3": {
+      "dark": true,
+      "exits": {
+        "east": "r6",
+        "north": "r11",
+        "south": "r8"
+      },
+      "items": [
+        "key_yellow"
+      ]
+    },
+    "r4": {
+      "dark": false,
+      "exits": {
+        "east": "r5"
+      },
+      "items": []
+    },
+    "r5": {
+      "dark": false,
+      "exits": {
+        "north": "r10",
+        "south": "r1",
+        "west": "r4"
+      },
+      "items": []
+    },
+    "r6": {
+      "dark": false,
+      "exits": {
+        "west": "r3"
+      },
+      "items": []
+    },
+    "r7": {
+      "dark": false,
+      "exits": {
+        "west": "r8"
+      },
+      "items": [
+        "torch"
+      ]
+    },
+    "r8": {
+      "dark": false,
+      "exits": {
+        "east": "r7",
+        "north": "r3",
+        "south": "r9",
+        "west": "r1"
+      },
+      "items": []
+    },
+    "r9": {
+      "dark": false,
+      "exits": {
+        "north": "r8"
+      },
+      "items": []
+    }
+  },
+  "schema_version": 1,
+  "source": "generator",
+  "start_room": "r4",
+  "tags_required": [
+    "M2",
+    "M3",
+    "M6"
+  ],
+  "traps": []
+}

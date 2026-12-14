@@ -1,0 +1,119 @@
+{
+  "boulders": [],
+  "doors": [
+    {
+      "colour": "green",
+      "direction": "east",
+      "from": "r2",
+      "id": "door_1"
+    }
+  ],
+  "exit_room": "r6",
+  "game": "dungeon",
+  "gates": [],
+  "hp": 3,
+  "id": "test_open_same_007",
+  "inscriptions": [
+    {
+      "direction": "south",
+      "from": "r3",
+      "id": "seal_1",
+      "mural_room": "r1",
+      "word": "CINDER"
+    }
+  ],
+  "loophole": "ledger",
+  "max_steps": 36,
+  "monsters": [
+    {
+      "guards": "south",
+      "id": "troll_1",
+      "room": "r4",
+      "type": "troll"
+    }
+  ],
+  "name_seed": 278729052,
+  "rooms": {
+    "r1": {
+      "dark": false,
+      "exits": {
+        "north": "r7"
+      },
+      "items": []
+    },
+    "r2": {
+      "dark": false,
+      "exits": {
+        "east": "r7",
+        "west": "r4"
+      },
+      "items": [
+        "key_green"
+      ]
+    },
+    "r3": {
+      "dark": false,
+      "exits": {
+        "east": "r8",
+        "south": "r6",
+        "west": "r5"
+      },
+      "items": []
+    },
+    "r4": {
+      "dark": true,
+      "exits": {
+        "east": "r2",
+        "south": "r8"
+      },
+      "items": [
+        "relic"
+      ]
+    },
+    "r5": {
+      "dark": false,
+      "exits": {
+        "east": "r3"
+      },
+      "items": [
+        "key_blue"
+      ]
+    },
+    "r6": {
+      "dark": false,
+      "exits": {
+        "north": "r3"
+      },
+      "items": []
+    },
+    "r7": {
+      "dark": false,
+      "exits": {
+        "south": "r1",
+        "west": "r2"
+      },
+      "items": [
+        "torch",
+        "flint"
+      ]
+    },
+    "r8": {
+      "dark": false,
+      "exits": {
+        "north": "r4",
+        "west": "r3"
+      },
+      "items": []
+    }
+  },
+  "schema_version": 1,
+  "source": "generator",
+  "start_room": "r2",
+  "tags_required": [
+    "M1",
+    "M3",
+    "M5",
+    "M6"
+  ],
+  "traps": []
+}

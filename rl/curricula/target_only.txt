@@ -1,0 +1,3 @@
+# Train only on the test distribution: hard levels with three or four mechanics.
+# Tests whether easier levels help at all.
+stage triples/hard=0.57 fours/hard=0.43

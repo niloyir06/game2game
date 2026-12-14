@@ -1,0 +1,7 @@
+# The same stages as easy_to_hard, but each one ends when its solve rate passes a
+# threshold (after at least min= steps, at most max=) instead of on a timetable.
+stage singles/easy=1 solve=0.85 min=3M max=20M
+stage pairs/easy=0.7 singles/easy=0.3 solve=0.8 min=3M max=25M
+stage triples/easy=0.5 pairs=0.3 singles=0.2 solve=0.7 min=3M max=25M
+stage triples/hard=0.35 fours/easy=0.25 fours/hard=0.25 pairs=0.15 solve=0.6 min=3M max=25M
+stage triples/hard=0.4 fours/hard=0.4 all=0.2

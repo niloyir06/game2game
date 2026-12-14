@@ -1,0 +1,85 @@
+{
+  "boulders": [],
+  "doors": [],
+  "exit_room": "r3",
+  "game": "dungeon",
+  "gates": [],
+  "hp": 3,
+  "id": "train_053_m4_m6",
+  "inscriptions": [
+    {
+      "direction": "east",
+      "from": "r1",
+      "id": "seal_1",
+      "mural_room": "r2",
+      "word": "CINDER"
+    }
+  ],
+  "loophole": "ledger",
+  "max_steps": 24,
+  "monsters": [],
+  "name_seed": 572017048,
+  "rooms": {
+    "r1": {
+      "dark": false,
+      "exits": {
+        "east": "r4",
+        "north": "r2",
+        "west": "r3"
+      },
+      "items": []
+    },
+    "r2": {
+      "dark": false,
+      "exits": {
+        "south": "r1"
+      },
+      "items": []
+    },
+    "r3": {
+      "dark": false,
+      "exits": {
+        "east": "r1"
+      },
+      "items": []
+    },
+    "r4": {
+      "dark": false,
+      "exits": {
+        "north": "r5",
+        "west": "r1"
+      },
+      "items": []
+    },
+    "r5": {
+      "dark": false,
+      "exits": {
+        "south": "r4"
+      },
+      "items": [
+        "relic"
+      ]
+    }
+  },
+  "schema_version": 1,
+  "source": "generator",
+  "start_room": "r1",
+  "tags_required": [
+    "M4",
+    "M6"
+  ],
+  "traps": [
+    {
+      "direction": "west",
+      "from": "r1"
+    },
+    {
+      "direction": "north",
+      "from": "r4"
+    },
+    {
+      "direction": "north",
+      "from": "r1"
+    }
+  ]
+}

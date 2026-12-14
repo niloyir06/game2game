@@ -1,0 +1,61 @@
+{
+  "boulders": [],
+  "doors": [],
+  "exit_room": "r2",
+  "game": "dungeon",
+  "gates": [],
+  "hp": 3,
+  "id": "train_010_m3",
+  "inscriptions": [],
+  "loophole": "ledger",
+  "max_steps": 16,
+  "monsters": [],
+  "name_seed": 1096522683,
+  "rooms": {
+    "r1": {
+      "dark": false,
+      "exits": {
+        "north": "r3"
+      },
+      "items": [
+        "torch"
+      ]
+    },
+    "r2": {
+      "dark": false,
+      "exits": {
+        "east": "r4"
+      },
+      "items": []
+    },
+    "r3": {
+      "dark": false,
+      "exits": {
+        "north": "r4",
+        "south": "r1"
+      },
+      "items": [
+        "flint",
+        "key_green"
+      ]
+    },
+    "r4": {
+      "dark": true,
+      "exits": {
+        "south": "r3",
+        "west": "r2"
+      },
+      "items": [
+        "relic",
+        "silver_dust"
+      ]
+    }
+  },
+  "schema_version": 1,
+  "source": "generator",
+  "start_room": "r1",
+  "tags_required": [
+    "M3"
+  ],
+  "traps": []
+}

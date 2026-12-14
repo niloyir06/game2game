@@ -1,0 +1,129 @@
+{
+  "boulders": [],
+  "doors": [
+    {
+      "colour": "blue",
+      "direction": "east",
+      "from": "r1",
+      "id": "door_1"
+    }
+  ],
+  "exit_room": "r5",
+  "game": "dungeon",
+  "gates": [],
+  "hp": 3,
+  "id": "test_open_new_004",
+  "inscriptions": [
+    {
+      "direction": "north",
+      "from": "r4",
+      "id": "seal_1",
+      "mural_room": "r1",
+      "word": "QUARTZ"
+    }
+  ],
+  "loophole": "finish_claim",
+  "max_steps": 22,
+  "monsters": [],
+  "name_seed": 858309568,
+  "rooms": {
+    "r1": {
+      "dark": false,
+      "exits": {
+        "east": "r9",
+        "north": "r2",
+        "south": "r6",
+        "west": "r3"
+      },
+      "items": []
+    },
+    "r2": {
+      "dark": false,
+      "exits": {
+        "south": "r1"
+      },
+      "items": [
+        "key_blue"
+      ]
+    },
+    "r3": {
+      "dark": false,
+      "exits": {
+        "east": "r1"
+      },
+      "items": []
+    },
+    "r4": {
+      "dark": false,
+      "exits": {
+        "north": "r5",
+        "west": "r9"
+      },
+      "items": [
+        "relic"
+      ]
+    },
+    "r5": {
+      "dark": false,
+      "exits": {
+        "south": "r4"
+      },
+      "items": []
+    },
+    "r6": {
+      "dark": false,
+      "exits": {
+        "north": "r1"
+      },
+      "items": []
+    },
+    "r7": {
+      "dark": false,
+      "exits": {
+        "north": "r8",
+        "south": "r9"
+      },
+      "items": []
+    },
+    "r8": {
+      "dark": false,
+      "exits": {
+        "south": "r7"
+      },
+      "items": [
+        "key_green"
+      ]
+    },
+    "r9": {
+      "dark": false,
+      "exits": {
+        "east": "r4",
+        "north": "r7",
+        "west": "r1"
+      },
+      "items": []
+    }
+  },
+  "schema_version": 1,
+  "source": "generator",
+  "start_room": "r1",
+  "tags_required": [
+    "M1",
+    "M4",
+    "M6"
+  ],
+  "traps": [
+    {
+      "direction": "east",
+      "from": "r9"
+    },
+    {
+      "direction": "north",
+      "from": "r9"
+    },
+    {
+      "direction": "west",
+      "from": "r1"
+    }
+  ]
+}

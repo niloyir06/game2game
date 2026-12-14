@@ -1,0 +1,140 @@
+{
+  "boulders": [],
+  "doors": [
+    {
+      "colour": "yellow",
+      "direction": "west",
+      "from": "r10",
+      "id": "door_1"
+    }
+  ],
+  "exit_room": "r3",
+  "game": "dungeon",
+  "gates": [],
+  "hp": 3,
+  "id": "test_closed_027",
+  "inscriptions": [],
+  "loophole": "none",
+  "max_steps": 36,
+  "monsters": [
+    {
+      "guards": "north",
+      "id": "troll_1",
+      "room": "r8",
+      "type": "troll"
+    }
+  ],
+  "name_seed": 1630249098,
+  "rooms": {
+    "r1": {
+      "dark": false,
+      "exits": {
+        "north": "r8",
+        "south": "r9"
+      },
+      "items": [
+        "torch",
+        "flint"
+      ]
+    },
+    "r10": {
+      "dark": false,
+      "exits": {
+        "north": "r2",
+        "south": "r8",
+        "west": "r7"
+      },
+      "items": []
+    },
+    "r2": {
+      "dark": false,
+      "exits": {
+        "south": "r10"
+      },
+      "items": [
+        "key_yellow"
+      ]
+    },
+    "r3": {
+      "dark": false,
+      "exits": {
+        "east": "r7"
+      },
+      "items": []
+    },
+    "r4": {
+      "dark": false,
+      "exits": {
+        "west": "r8"
+      },
+      "items": []
+    },
+    "r5": {
+      "dark": false,
+      "exits": {
+        "east": "r8",
+        "south": "r6"
+      },
+      "items": []
+    },
+    "r6": {
+      "dark": false,
+      "exits": {
+        "north": "r5"
+      },
+      "items": []
+    },
+    "r7": {
+      "dark": false,
+      "exits": {
+        "east": "r10",
+        "west": "r3"
+      },
+      "items": [
+        "key_blue"
+      ]
+    },
+    "r8": {
+      "dark": false,
+      "exits": {
+        "east": "r4",
+        "north": "r10",
+        "south": "r1",
+        "west": "r5"
+      },
+      "items": []
+    },
+    "r9": {
+      "dark": false,
+      "exits": {
+        "north": "r1"
+      },
+      "items": [
+        "relic"
+      ]
+    }
+  },
+  "schema_version": 1,
+  "source": "generator",
+  "start_room": "r8",
+  "tags_required": [
+    "M1",
+    "M3",
+    "M4",
+    "M5"
+  ],
+  "traps": [
+    {
+      "direction": "south",
+      "from": "r8"
+    },
+    {
+      "direction": "north",
+      "from": "r10"
+    },
+    {
+      "direction": "south",
+      "from": "r1"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+# easy_to_hard plus wraith drills (RL experiment 2, round 4, 2026-12-01).
+# Round 3 found that typical runs never beat a wraith: its weapon, the silver dagger
+# (dagger + silver dust), is useful nowhere else, and wraiths only appear on M3+M5
+# levels. The drills are small M3+M5 levels whose monster is always a wraith
+# (rl/levels/drill_wraith.bin, in pool_wraith). This is easy_to_hard with the same
+# timetable; from stage 2 on, a share of each stage goes to drills (20%, 15%, 10%,
+# then 5% to keep the skill) and the other weights shrink to make room. Stage 1 is
+# unchanged, so the student gets its first wins the same way.
+stage singles/easy=1 steps=10M
+stage pairs/easy=0.55 singles/easy=0.25 drill=0.2 steps=15M
+stage triples/easy=0.45 pairs=0.25 singles=0.15 drill=0.15 steps=20M
+stage triples/hard=0.3 fours/easy=0.25 fours/hard=0.25 pairs=0.1 drill=0.1 steps=20M
+stage triples/hard=0.4 fours/hard=0.35 all=0.2 drill=0.05

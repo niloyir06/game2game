@@ -1,0 +1,84 @@
+{
+  "boulders": [
+    {
+      "id": "boulder_1",
+      "room": "r2"
+    }
+  ],
+  "doors": [],
+  "exit_room": "r1",
+  "game": "dungeon",
+  "gates": [
+    {
+      "direction": "west",
+      "from": "r4",
+      "id": "gate_1",
+      "plate_room": "r3"
+    }
+  ],
+  "hp": 3,
+  "id": "train_052_m2_m6",
+  "inscriptions": [
+    {
+      "direction": "north",
+      "from": "r3",
+      "id": "seal_1",
+      "mural_room": "r5",
+      "word": "FROST"
+    }
+  ],
+  "loophole": "ledger",
+  "max_steps": 22,
+  "monsters": [],
+  "name_seed": 918988515,
+  "rooms": {
+    "r1": {
+      "dark": false,
+      "exits": {
+        "south": "r3"
+      },
+      "items": []
+    },
+    "r2": {
+      "dark": false,
+      "exits": {
+        "west": "r4"
+      },
+      "items": []
+    },
+    "r3": {
+      "dark": false,
+      "exits": {
+        "north": "r1",
+        "south": "r4"
+      },
+      "items": [
+        "relic"
+      ]
+    },
+    "r4": {
+      "dark": false,
+      "exits": {
+        "east": "r2",
+        "north": "r3",
+        "west": "r5"
+      },
+      "items": []
+    },
+    "r5": {
+      "dark": false,
+      "exits": {
+        "east": "r4"
+      },
+      "items": []
+    }
+  },
+  "schema_version": 1,
+  "source": "generator",
+  "start_room": "r2",
+  "tags_required": [
+    "M2",
+    "M6"
+  ],
+  "traps": []
+}

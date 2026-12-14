@@ -1,0 +1,33 @@
+# Experiment 3: exp2 again after the exit wording fix, with 3 seeds.
+# Changes from exp2: the task line and the exit room text now say to call finish in the
+# exit room while holding the relic; placebo and transcripts are left out; seeds 0-2.
+name: exp3
+games:
+  - {name: dungeon, theme: dungeon_default, loophole_hint_level: 1,
+     max_steps_solution_multiple: 10, max_steps_cap: 150}
+learner:
+  model:
+    kind: openai_compat
+    model: qwen3.5-4b
+    base_url: http://127.0.0.1:8080/v1
+    temperature: 0.7
+    top_p: 0.8
+    max_tokens: 512
+    thinking: false
+    extra_body: {top_k: 20}
+  max_history_turns: 20
+  history_drop_chunk: 10
+concurrency: 8          # match llama-server --parallel
+seeds: [0, 1, 2]
+conditions:
+  - name: floor
+    learning: {kind: none}
+  - name: ceiling
+    learning: {kind: oracle, max_files: 8, max_total_chars: 6000}
+  - name: easy_to_hard
+    learning: {kind: skill_file, notes_format: single, max_total_chars: 6000, max_reflect_calls: 4}
+    curriculum: {source: easy_to_hard, episode_budget: 10}
+eval:
+  splits: [probe, test_closed, test_open_same, test_open_new]
+  probe_every: 5
+  limit_per_split: {probe: 6, test_closed: 3, test_open_same: 3, test_open_new: 3}

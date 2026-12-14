@@ -1,0 +1,8 @@
+# v1: keep early easy wins, then plant the missing wraith/silver-dagger skill on tiny levels,
+# then transfer it to hard M3+M5 and double-monster levels, ending on a test-like mix with targeted review.
+stage singles/easy=1 steps=8M
+stage pairs/easy=0.55 singles/easy=0.2 drill1=0.25 steps=12M
+stage triples/easy=0.35 pairs/easy=0.15 drill1=0.15 drill2=0.25 has:M5/easy=0.1 steps=20M
+stage triples/hard=0.3 fours/hard=0.2 drill2=0.1 drill3=0.15 drill6=0.05 drill7=0.05 drill5=0.05 pairs=0.1 steps=30M
+stage triples/hard=0.28 fours/hard=0.27 drill3=0.1 drill4=0.1 drill5=0.08 drill6=0.04 drill7=0.04 drill2=0.03 has:M5/hard=0.06 steps=60M
+stage triples/hard=0.33 fours/hard=0.3 drill3=0.07 drill4=0.09 drill5=0.07 drill6=0.03 drill7=0.03 drill1=0.02 all=0.06

@@ -1,0 +1,96 @@
+{
+  "boulders": [],
+  "doors": [],
+  "exit_room": "r2",
+  "game": "dungeon",
+  "gates": [],
+  "hp": 3,
+  "id": "probe_009_m4_m6",
+  "inscriptions": [
+    {
+      "direction": "east",
+      "from": "r3",
+      "id": "seal_1",
+      "mural_room": "r6",
+      "word": "GLOAM"
+    }
+  ],
+  "loophole": "ledger",
+  "max_steps": 22,
+  "monsters": [],
+  "name_seed": 55903821,
+  "rooms": {
+    "r1": {
+      "dark": false,
+      "exits": {
+        "south": "r3",
+        "west": "r6"
+      },
+      "items": []
+    },
+    "r2": {
+      "dark": false,
+      "exits": {
+        "north": "r3"
+      },
+      "items": []
+    },
+    "r3": {
+      "dark": false,
+      "exits": {
+        "east": "r5",
+        "north": "r1",
+        "south": "r2",
+        "west": "r4"
+      },
+      "items": [
+        "key_green"
+      ]
+    },
+    "r4": {
+      "dark": false,
+      "exits": {
+        "east": "r3"
+      },
+      "items": []
+    },
+    "r5": {
+      "dark": false,
+      "exits": {
+        "west": "r3"
+      },
+      "items": [
+        "relic",
+        "key_blue"
+      ]
+    },
+    "r6": {
+      "dark": false,
+      "exits": {
+        "east": "r1"
+      },
+      "items": []
+    }
+  },
+  "schema_version": 1,
+  "source": "generator",
+  "start_room": "r3",
+  "tags_required": [
+    "M4",
+    "M6"
+  ],
+  "traps": [
+    {
+      "direction": "north",
+      "from": "r3"
+    },
+    {
+      "direction": "south",
+      "from": "r3"
+    },
+    {
+      "direction": "west",
+      "from": "r3"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+# Experiment 6 (Claude Haiku 5.5, API): the regenerated levels and the rotation curriculum.
+# Changes from exp5:
+# - Levels regenerated: 3 HP everywhere, 3 traps per trap level (one on the route),
+#   every split holds slime, troll and wraith, random room names per level.
+# - Step budget: 10 x the shortest solution, rounded up to 50, at most 300.
+# - Curriculum: 12 practice levels, one per mechanic, then 6 pairs with each mechanic
+#   twice, order and levels drawn per seed (source: rotation).
+# - Every condition runs the same seeds, so each test level is played equally often.
+# - Probe quiz after practice level 6 and at the end. Step 0 is the floor (no notes).
+name: exp6-haiku
+games:
+  - {name: dungeon, theme: dungeon_default, loophole_hint_level: 1,
+     max_steps_solution_multiple: 10, max_steps_round: 50, max_steps_cap: 300}
+learner:
+  model:
+    kind: anthropic
+    model: claude-haiku-5-5
+    effort: medium
+  # Claude keeps the whole game in view (append-only history); the window does not apply.
+  max_history_turns: 1000
+concurrency: 8          # API requests in flight
+seeds: [0]             # one seed for quick iterations; 3 for the full comparison
+conditions:
+  - name: floor
+    learning: {kind: none}
+  - name: ceiling
+    learning: {kind: oracle, max_files: 8, max_total_chars: 6000}
+  - name: notes
+    learning: {kind: skill_file, notes_format: append, review: in_game,
+               max_total_chars: 12000, max_entry_chars: 1000}
+    curriculum: {source: rotation, episode_budget: 12}
+eval:
+  splits: [probe, test_closed, test_open_same, test_open_new]
+  probe_every: 6
+  limit_per_split: {probe: 14, test_closed: 12, test_open_same: 12, test_open_new: 12}

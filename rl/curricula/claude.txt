@@ -1,0 +1,17 @@
+# Designed by Claude (Opus 5.5) on 2026-11-29, before any curriculum results, from
+# what RL experiment 1 showed:
+#  - Single rules are learned fast, but rules combine only through practice on
+#    combinations, so the test types (hard triples and fours) should dominate early.
+#  - The learning rate decays linearly to zero, so late training changes the policy
+#    little: reach the final mix by about a quarter of the run, not at the end.
+#  - Darkness and crafting (M3) and monsters (M5) were the weakest mechanics; they
+#    need multi-step chains, so they get extra practice.
+#  - A short warm-up on easy levels teaches the basics every level shares (get the
+#    relic, reach the exit, finish), which hard levels reward too rarely at first.
+#
+# 1. Warm-up: easy singles and pairs until 70% are solved (3M to 10M steps).
+stage singles/easy=0.4 pairs/easy=0.6 solve=0.7 min=3M max=10M
+# 2. Bridge, 15M steps: easier forms of the test types plus hard pairs.
+stage triples/easy=0.35 fours/easy=0.15 pairs/hard=0.2 triples/hard=0.2 fours/hard=0.1 steps=15M
+# 3. Target: the test distribution, with M3 and M5 oversampled and a little easy review.
+stage triples/hard=0.35 fours/hard=0.3 has:M3/hard=0.12 has:M5/hard=0.12 triples/easy=0.06 fours/easy=0.05

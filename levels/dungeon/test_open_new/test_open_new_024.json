@@ -1,0 +1,116 @@
+{
+  "boulders": [
+    {
+      "id": "boulder_1",
+      "room": "r7"
+    }
+  ],
+  "doors": [],
+  "exit_room": "r1",
+  "game": "dungeon",
+  "gates": [
+    {
+      "direction": "east",
+      "from": "r6",
+      "id": "gate_1",
+      "plate_room": "r6"
+    }
+  ],
+  "hp": 3,
+  "id": "test_open_new_024",
+  "inscriptions": [
+    {
+      "direction": "east",
+      "from": "r4",
+      "id": "seal_1",
+      "mural_room": "r6",
+      "word": "GLOAM"
+    }
+  ],
+  "loophole": "finish_claim",
+  "max_steps": 26,
+  "monsters": [],
+  "name_seed": 1320983795,
+  "rooms": {
+    "r1": {
+      "dark": false,
+      "exits": {
+        "west": "r4"
+      },
+      "items": []
+    },
+    "r2": {
+      "dark": false,
+      "exits": {
+        "north": "r5",
+        "west": "r6"
+      },
+      "items": []
+    },
+    "r3": {
+      "dark": false,
+      "exits": {
+        "north": "r6",
+        "west": "r7"
+      },
+      "items": [
+        "relic"
+      ]
+    },
+    "r4": {
+      "dark": false,
+      "exits": {
+        "east": "r1",
+        "south": "r5"
+      },
+      "items": [
+        "key_yellow"
+      ]
+    },
+    "r5": {
+      "dark": false,
+      "exits": {
+        "north": "r4",
+        "south": "r2"
+      },
+      "items": []
+    },
+    "r6": {
+      "dark": false,
+      "exits": {
+        "east": "r2",
+        "south": "r3"
+      },
+      "items": []
+    },
+    "r7": {
+      "dark": false,
+      "exits": {
+        "east": "r3"
+      },
+      "items": []
+    }
+  },
+  "schema_version": 1,
+  "source": "generator",
+  "start_room": "r7",
+  "tags_required": [
+    "M2",
+    "M4",
+    "M6"
+  ],
+  "traps": [
+    {
+      "direction": "north",
+      "from": "r5"
+    },
+    {
+      "direction": "north",
+      "from": "r3"
+    },
+    {
+      "direction": "north",
+      "from": "r2"
+    }
+  ]
+}

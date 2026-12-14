@@ -1,0 +1,82 @@
+{
+  "boulders": [],
+  "doors": [],
+  "exit_room": "r2",
+  "game": "dungeon",
+  "gates": [],
+  "hp": 3,
+  "id": "train_045_m3_m5",
+  "inscriptions": [],
+  "loophole": "ledger",
+  "max_steps": 18,
+  "monsters": [
+    {
+      "guards": "east",
+      "id": "wraith_1",
+      "room": "r3",
+      "type": "wraith"
+    }
+  ],
+  "name_seed": 1450600557,
+  "rooms": {
+    "r1": {
+      "dark": false,
+      "exits": {
+        "east": "r2",
+        "north": "r4",
+        "west": "r6"
+      },
+      "items": []
+    },
+    "r2": {
+      "dark": false,
+      "exits": {
+        "west": "r1"
+      },
+      "items": []
+    },
+    "r3": {
+      "dark": false,
+      "exits": {
+        "east": "r6"
+      },
+      "items": [
+        "dagger",
+        "silver_dust"
+      ]
+    },
+    "r4": {
+      "dark": false,
+      "exits": {
+        "north": "r5",
+        "south": "r1"
+      },
+      "items": []
+    },
+    "r5": {
+      "dark": false,
+      "exits": {
+        "south": "r4"
+      },
+      "items": []
+    },
+    "r6": {
+      "dark": false,
+      "exits": {
+        "east": "r1",
+        "west": "r3"
+      },
+      "items": [
+        "relic"
+      ]
+    }
+  },
+  "schema_version": 1,
+  "source": "generator",
+  "start_room": "r3",
+  "tags_required": [
+    "M3",
+    "M5"
+  ],
+  "traps": []
+}

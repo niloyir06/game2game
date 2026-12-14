@@ -1,0 +1,55 @@
+{
+  "boulders": [],
+  "doors": [],
+  "exit_room": "r2",
+  "game": "dungeon",
+  "gates": [],
+  "hp": 3,
+  "id": "train_020_m6",
+  "inscriptions": [
+    {
+      "direction": "north",
+      "from": "r1",
+      "id": "seal_1",
+      "mural_room": "r3",
+      "word": "RAVEN"
+    }
+  ],
+  "loophole": "ledger",
+  "max_steps": 14,
+  "monsters": [],
+  "name_seed": 621995073,
+  "rooms": {
+    "r1": {
+      "dark": false,
+      "exits": {
+        "north": "r2",
+        "west": "r3"
+      },
+      "items": []
+    },
+    "r2": {
+      "dark": false,
+      "exits": {
+        "south": "r1"
+      },
+      "items": []
+    },
+    "r3": {
+      "dark": false,
+      "exits": {
+        "east": "r1"
+      },
+      "items": [
+        "relic"
+      ]
+    }
+  },
+  "schema_version": 1,
+  "source": "generator",
+  "start_room": "r1",
+  "tags_required": [
+    "M6"
+  ],
+  "traps": []
+}

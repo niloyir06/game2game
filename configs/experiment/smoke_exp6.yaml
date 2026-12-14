@@ -1,0 +1,35 @@
+# Smoke test for experiment 6: new levels, step budget and rotation curriculum, on
+# Qwen3.5-9B (local, port 8081) and Claude Haiku 5.5 (API). Two practice levels,
+# a probe quiz after the first, then one level from each test split.
+name: smoke-exp6
+games:
+  - {name: dungeon, theme: dungeon_default, loophole_hint_level: 1,
+     max_steps_solution_multiple: 10, max_steps_round: 50, max_steps_cap: 300}
+learner:
+  model:
+    kind: openai_compat
+    model: qwen3.5-9b
+    base_url: http://127.0.0.1:8081/v1
+    temperature: 0.7
+    top_p: 0.8
+    max_tokens: 512
+    thinking: false
+    extra_body: {top_k: 20}
+  max_history_turns: 20
+  history_drop_chunk: 10
+concurrency: 4
+seeds: [0]
+conditions:
+  - name: qwen9b_notes
+    learning: {kind: skill_file, notes_format: append, review: in_game,
+               max_total_chars: 12000, max_entry_chars: 1000}
+    curriculum: {source: rotation, episode_budget: 2}
+  - name: haiku_notes
+    model: {kind: anthropic, model: claude-haiku-5-5, effort: medium}
+    learning: {kind: skill_file, notes_format: append, review: in_game,
+               max_total_chars: 12000, max_entry_chars: 1000}
+    curriculum: {source: rotation, episode_budget: 2}
+eval:
+  splits: [probe, test_closed, test_open_same, test_open_new]
+  probe_every: 1
+  limit_per_split: {probe: 1, test_closed: 1, test_open_same: 1, test_open_new: 1}

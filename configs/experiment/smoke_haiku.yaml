@@ -1,0 +1,21 @@
+# Smoke test for the Claude learner: one probe level, no notes, Claude Haiku 5.5.
+# Needs ANTHROPIC_API_KEY (from .env or the shell).
+name: smoke-haiku
+games:
+  - {name: dungeon, theme: dungeon_default, loophole_hint_level: 1,
+     max_steps_solution_multiple: 10, max_steps_cap: 150}
+learner:
+  model:
+    kind: anthropic
+    model: claude-haiku-5-5
+    effort: medium
+  # Claude needs an append-only history; the play loop never drops turns for it.
+  max_history_turns: 1000
+concurrency: 1
+seeds: [0]
+conditions:
+  - name: floor
+    learning: {kind: none}
+eval:
+  splits: [probe]
+  limit_per_split: {probe: 1}

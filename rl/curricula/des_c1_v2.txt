@@ -1,0 +1,8 @@
+# v2: v1 structure plus a short-level bootstrap for every seed, slightly more weight
+# on hard 4-mechanic levels, and continued (slightly trimmed) M3+M5 reinforcement.
+stage drill7=0.6 singles/easy=0.4 solve=0.5 min=3M max=12M
+stage singles/easy=0.2 pairs/easy=0.4 drill1=0.15 drill2=0.15 drill7=0.1 solve=0.6 min=5M max=15M
+stage pairs/easy=0.15 triples/easy=0.3 fours/easy=0.1 drill1=0.1 drill2=0.1 drill3=0.25 steps=20M auto
+stage triples/hard=0.3 fours/hard=0.3 drill3=0.05 drill4=0.15 drill5=0.12 drill6=0.05 drill1=0.015 drill2=0.015 steps=40M auto
+# final: test distribution (4-mechanic weighted up) plus hard M3+M5 reinforcement
+stage triples/hard=0.33 fours/hard=0.4 drill4=0.1 drill5=0.12 drill6=0.05

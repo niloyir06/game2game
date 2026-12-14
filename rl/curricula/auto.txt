@@ -1,0 +1,3 @@
+# Automatic baseline: every bucket in the pool, sampled by learning progress (how fast
+# its solve rate is changing), with 20% spread evenly so no bucket is starved.
+stage all=1 auto

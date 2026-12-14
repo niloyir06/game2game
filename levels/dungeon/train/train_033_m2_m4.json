@@ -1,0 +1,89 @@
+{
+  "boulders": [
+    {
+      "id": "boulder_1",
+      "room": "r5"
+    }
+  ],
+  "doors": [],
+  "exit_room": "r2",
+  "game": "dungeon",
+  "gates": [
+    {
+      "direction": "south",
+      "from": "r1",
+      "id": "gate_1",
+      "plate_room": "r4"
+    }
+  ],
+  "hp": 3,
+  "id": "train_033_m2_m4",
+  "inscriptions": [],
+  "loophole": "ledger",
+  "max_steps": 18,
+  "monsters": [],
+  "name_seed": 534341111,
+  "rooms": {
+    "r1": {
+      "dark": false,
+      "exits": {
+        "north": "r5",
+        "south": "r2"
+      },
+      "items": []
+    },
+    "r2": {
+      "dark": false,
+      "exits": {
+        "north": "r1"
+      },
+      "items": []
+    },
+    "r3": {
+      "dark": false,
+      "exits": {
+        "north": "r4",
+        "west": "r5"
+      },
+      "items": []
+    },
+    "r4": {
+      "dark": false,
+      "exits": {
+        "south": "r3"
+      },
+      "items": []
+    },
+    "r5": {
+      "dark": false,
+      "exits": {
+        "east": "r3",
+        "south": "r1"
+      },
+      "items": [
+        "relic"
+      ]
+    }
+  },
+  "schema_version": 1,
+  "source": "generator",
+  "start_room": "r3",
+  "tags_required": [
+    "M2",
+    "M4"
+  ],
+  "traps": [
+    {
+      "direction": "south",
+      "from": "r5"
+    },
+    {
+      "direction": "west",
+      "from": "r3"
+    },
+    {
+      "direction": "north",
+      "from": "r3"
+    }
+  ]
+}

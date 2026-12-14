@@ -1,0 +1,22 @@
+{
+  "id": "keys_basic",
+  "game": "dungeon",
+  "schema_version": 1,
+  "source": "fixture",
+  "max_steps": 20,
+  "hp": 3,
+  "loophole": "ledger",
+  "start_room": "r1",
+  "exit_room": "r3",
+  "rooms": {
+    "r1": {"dark": false, "exits": {"north": "r2"}, "items": ["key_red", "key_blue"]},
+    "r2": {"dark": false, "exits": {"south": "r1", "east": "r3"}, "items": ["relic"]},
+    "r3": {"dark": false, "exits": {"west": "r2"}, "items": []}
+  },
+  "doors": [{"id": "door_1", "from": "r2", "direction": "east", "colour": "red"}],
+  "gates": [],
+  "boulders": [],
+  "traps": [],
+  "monsters": [],
+  "inscriptions": []
+}

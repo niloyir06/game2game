@@ -1,0 +1,7 @@
+# Textbook schedule on a fixed timetable (100M steps): one more mechanic per stage,
+# keeping some earlier material, ending on the test distribution plus review.
+stage singles/easy=1 steps=10M
+stage pairs/easy=0.7 singles/easy=0.3 steps=15M
+stage triples/easy=0.5 pairs=0.3 singles=0.2 steps=20M
+stage triples/hard=0.35 fours/easy=0.25 fours/hard=0.25 pairs=0.15 steps=20M
+stage triples/hard=0.4 fours/hard=0.4 all=0.2

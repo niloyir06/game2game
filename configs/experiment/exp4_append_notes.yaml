@@ -1,0 +1,31 @@
+# Experiment 4: exp3's notes learner with append-only notes.
+# Changes from exp3: the notes learner can only add to its notes (at most 1000 characters
+# per level, cut if longer) and the notes cap is 12000 characters. Floor and ceiling are
+# not rerun: nothing they see has changed, so exp3's numbers stand for them.
+name: exp4
+games:
+  - {name: dungeon, theme: dungeon_default, loophole_hint_level: 1,
+     max_steps_solution_multiple: 10, max_steps_cap: 150}
+learner:
+  model:
+    kind: openai_compat
+    model: qwen3.5-4b
+    base_url: http://127.0.0.1:8080/v1
+    temperature: 0.7
+    top_p: 0.8
+    max_tokens: 512
+    thinking: false
+    extra_body: {top_k: 20}
+  max_history_turns: 20
+  history_drop_chunk: 10
+concurrency: 8          # match llama-server --parallel
+seeds: [0, 1, 2]
+conditions:
+  - name: easy_to_hard
+    learning: {kind: skill_file, notes_format: append, max_total_chars: 12000,
+               max_entry_chars: 1000, max_reflect_calls: 4}
+    curriculum: {source: easy_to_hard, episode_budget: 10}
+eval:
+  splits: [probe, test_closed, test_open_same, test_open_new]
+  probe_every: 5
+  limit_per_split: {probe: 6, test_closed: 3, test_open_same: 3, test_open_new: 3}

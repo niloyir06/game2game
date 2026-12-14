@@ -1,0 +1,39 @@
+# Local planning documents, not version-controlled
+PLAN.md
+Literature review training design against reward-hacking generalization.md
+
+# Run outputs
+runs/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# Local model weights and server binaries
+models/
+.claude/
+
+# Secrets
+.env
+
+# RL level files (generated, large)
+rl/levels/
+
+# Curriculum run outputs (per-game eval files)
+rl/runs/
+
+# Harbor task inputs staged by harbor/stage.sh (large, generated)
+harbor/*/environment/assets/
+harbor/*/tests/assets/
+# Harbor job outputs
+jobs/
+
+# Experiment write-ups and Harbor runs are kept locally
+experiments/
+harbor/
+rl/designer/*/
+rl/designer/*.log

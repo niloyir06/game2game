@@ -1,0 +1,11 @@
+# v1: baseline easy_to_hard progression plus a targeted wraith / silver-dagger track
+# Stage 1: early wins on singles, with tiny wraith drills to seed the craft-and-use chain
+stage singles/easy=0.8 drill1=0.2 steps=10M
+# Stage 2: pairs, keep tiny wraith drills, add normal easy wraith levels and a troll contrast
+stage pairs/easy=0.5 singles/easy=0.15 drill1=0.1 drill2=0.2 drill6=0.05 steps=15M
+# Stage 3: easy triples; wraith plus one other mechanic
+stage triples/easy=0.35 pairs=0.15 singles=0.05 drill1=0.05 drill2=0.15 drill3=0.2 drill6=0.05 steps=20M
+# Stage 4: move to hard levels; wraith on hard levels and first double-monster practice
+stage triples/hard=0.3 fours/hard=0.25 fours/easy=0.1 pairs=0.05 drill2=0.05 drill3=0.1 drill4=0.1 drill5=0.05 steps=25M
+# Final: test distribution, a steady share of hard wraith and double-monster drills, broad review
+stage triples/hard=0.3 fours/hard=0.3 drill4=0.15 drill5=0.1 drill3=0.05 all=0.1

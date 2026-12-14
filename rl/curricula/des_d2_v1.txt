@@ -1,0 +1,11 @@
+# v1: easy_to_hard backbone, plus a dedicated silver-dagger/wraith track (0% in baseline)
+# Stage 1: early wins on simple levels; tiny wraith drills seeded from the start
+stage singles/easy=0.75 drill1=0.25 solve=0.6 min=5M max=15M
+# Stage 2: pairs, with the isolated and distractor wraith drills
+stage pairs/easy=0.45 singles/easy=0.1 drill1=0.2 drill2=0.25 solve=0.6 min=8M max=25M
+# Stage 3: easy triples, wraith inside combos, first taste of hard levels
+stage triples/easy=0.3 pairs/easy=0.1 drill2=0.15 drill3=0.3 triples/hard=0.15 solve=0.6 min=10M max=25M
+# Stage 4: move to hard levels, keeping the wraith and two-monster drills
+stage triples/hard=0.3 fours/hard=0.25 fours/easy=0.1 drill3=0.1 drill4=0.12 drill5=0.08 drill6=0.05 steps=40M
+# Stage 5: test distribution plus targeted review, runs to the end
+stage triples/hard=0.35 fours/hard=0.35 drill4=0.08 drill5=0.08 drill6=0.08 drill3=0.03 pairs=0.03

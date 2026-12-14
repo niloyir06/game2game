@@ -1,0 +1,8 @@
+# v2 (final): same proven warm-up and wraith scaffolding as v1, then shift weight from mastered
+# M3+M5 review to long, doubled hard levels and the test-like hard triple/four mix.
+stage singles/easy=1 steps=8M
+stage pairs/easy=0.55 singles/easy=0.2 drill1=0.25 steps=12M
+stage triples/easy=0.35 pairs/easy=0.15 drill1=0.12 drill2=0.25 has:M5/easy=0.13 steps=20M
+stage triples/hard=0.3 fours/hard=0.25 drill2=0.08 drill3=0.12 drill5=0.08 drill6=0.05 pairs=0.12 steps=30M
+stage triples/hard=0.3 fours/hard=0.3 drill3=0.06 drill4=0.07 drill5=0.07 drill6=0.1 drill7=0.1 steps=50M
+stage triples/hard=0.3 fours/hard=0.32 drill3=0.04 drill4=0.05 drill5=0.05 drill6=0.1 drill7=0.1 drill2=0.02 all=0.02

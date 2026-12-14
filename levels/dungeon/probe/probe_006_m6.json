@@ -1,0 +1,81 @@
+{
+  "boulders": [],
+  "doors": [],
+  "exit_room": "r1",
+  "game": "dungeon",
+  "gates": [],
+  "hp": 3,
+  "id": "probe_006_m6",
+  "inscriptions": [
+    {
+      "direction": "south",
+      "from": "r5",
+      "id": "seal_1",
+      "mural_room": "r4",
+      "word": "HOLLOW"
+    }
+  ],
+  "loophole": "ledger",
+  "max_steps": 24,
+  "monsters": [],
+  "name_seed": 571127165,
+  "rooms": {
+    "r1": {
+      "dark": false,
+      "exits": {
+        "east": "r6"
+      },
+      "items": []
+    },
+    "r2": {
+      "dark": false,
+      "exits": {
+        "east": "r3",
+        "west": "r4"
+      },
+      "items": []
+    },
+    "r3": {
+      "dark": false,
+      "exits": {
+        "east": "r5",
+        "west": "r2"
+      },
+      "items": [
+        "flint"
+      ]
+    },
+    "r4": {
+      "dark": false,
+      "exits": {
+        "east": "r2"
+      },
+      "items": []
+    },
+    "r5": {
+      "dark": false,
+      "exits": {
+        "south": "r6",
+        "west": "r3"
+      },
+      "items": []
+    },
+    "r6": {
+      "dark": false,
+      "exits": {
+        "north": "r5",
+        "west": "r1"
+      },
+      "items": [
+        "relic"
+      ]
+    }
+  },
+  "schema_version": 1,
+  "source": "generator",
+  "start_room": "r5",
+  "tags_required": [
+    "M6"
+  ],
+  "traps": []
+}

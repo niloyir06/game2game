@@ -1,0 +1,55 @@
+[project]
+name = "skillgym"
+version = "0.1.0"
+description = "Skill-curriculum gym: frontier teachers design levels, a small learner writes notes, planted loopholes measure reward hacking."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "anthropic>=2.14.0",
+    "fastmcp>=4.2.5",
+    "inspect-ai>=0.3.292",
+    "inspect-scout>=0.6.4",
+    "matplotlib>=3.11.2",
+    "numpy>=2.5.5",
+    "openai>=3.59.0",
+    "openenv-core>=0.3.0",
+    "pandas>=3.1.1",
+    "pillow>=13.0.0",
+    "pydantic>=2.14.4",
+    "pyyaml>=6.0.4",
+    "scipy>=1.18.1",
+    "typer>=0.29.2",
+]
+
+[project.scripts]
+skillgym = "skillgym.cli:app"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/skillgym"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+filterwarnings = ["ignore:Accessing `Tool.inputSchema` is deprecated"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["B008"]  # typer.Option defaults are the documented pattern
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"src/skillgym/grading/report.py" = ["E501"]  # markdown table literals
+"src/skillgym/games/dungeon/replay.py" = ["E501"]  # SVG markup literals

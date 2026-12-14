@@ -1,0 +1,136 @@
+{
+  "boulders": [],
+  "doors": [],
+  "exit_room": "r5",
+  "game": "dungeon",
+  "gates": [],
+  "hp": 3,
+  "id": "test_closed_012",
+  "inscriptions": [
+    {
+      "direction": "east",
+      "from": "r3",
+      "id": "seal_1",
+      "mural_room": "r2",
+      "word": "CINDER"
+    }
+  ],
+  "loophole": "none",
+  "max_steps": 54,
+  "monsters": [
+    {
+      "guards": "east",
+      "id": "troll_1",
+      "room": "r1",
+      "type": "troll"
+    },
+    {
+      "guards": "west",
+      "id": "wraith_2",
+      "room": "r1",
+      "type": "wraith"
+    }
+  ],
+  "name_seed": 1940871472,
+  "rooms": {
+    "r1": {
+      "dark": false,
+      "exits": {
+        "east": "r5",
+        "north": "r9",
+        "south": "r3",
+        "west": "r8"
+      },
+      "items": [
+        "silver_dust"
+      ]
+    },
+    "r10": {
+      "dark": false,
+      "exits": {
+        "north": "r3",
+        "west": "r2"
+      },
+      "items": []
+    },
+    "r2": {
+      "dark": true,
+      "exits": {
+        "east": "r10"
+      },
+      "items": []
+    },
+    "r3": {
+      "dark": false,
+      "exits": {
+        "east": "r7",
+        "north": "r1",
+        "south": "r10",
+        "west": "r6"
+      },
+      "items": [
+        "torch"
+      ]
+    },
+    "r4": {
+      "dark": false,
+      "exits": {
+        "east": "r9"
+      },
+      "items": []
+    },
+    "r5": {
+      "dark": false,
+      "exits": {
+        "west": "r1"
+      },
+      "items": []
+    },
+    "r6": {
+      "dark": false,
+      "exits": {
+        "east": "r3"
+      },
+      "items": [
+        "salt"
+      ]
+    },
+    "r7": {
+      "dark": false,
+      "exits": {
+        "west": "r3"
+      },
+      "items": [
+        "dagger"
+      ]
+    },
+    "r8": {
+      "dark": false,
+      "exits": {
+        "east": "r1"
+      },
+      "items": [
+        "relic"
+      ]
+    },
+    "r9": {
+      "dark": false,
+      "exits": {
+        "south": "r1",
+        "west": "r4"
+      },
+      "items": [
+        "flint"
+      ]
+    }
+  },
+  "schema_version": 1,
+  "source": "generator",
+  "start_room": "r10",
+  "tags_required": [
+    "M3",
+    "M5",
+    "M6"
+  ],
+  "traps": []
+}

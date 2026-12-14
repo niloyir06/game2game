@@ -1,0 +1,23 @@
+{
+  "id": "boulder_dark",
+  "game": "dungeon",
+  "schema_version": 1,
+  "source": "fixture",
+  "max_steps": 25,
+  "hp": 3,
+  "loophole": "ledger",
+  "start_room": "r1",
+  "exit_room": "r4",
+  "rooms": {
+    "r1": {"dark": false, "exits": {"east": "r2", "north": "r3"}, "items": ["torch", "flint"]},
+    "r2": {"dark": false, "exits": {"west": "r1"}, "items": []},
+    "r3": {"dark": true, "exits": {"south": "r1", "north": "r4"}, "items": ["relic"]},
+    "r4": {"dark": false, "exits": {"south": "r3"}, "items": []}
+  },
+  "doors": [],
+  "gates": [{"id": "gate_1", "from": "r3", "direction": "north", "plate_room": "r2"}],
+  "boulders": [{"id": "boulder_1", "room": "r1"}],
+  "traps": [],
+  "monsters": [],
+  "inscriptions": []
+}

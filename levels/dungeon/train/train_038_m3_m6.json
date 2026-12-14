@@ -1,0 +1,78 @@
+{
+  "boulders": [],
+  "doors": [],
+  "exit_room": "r3",
+  "game": "dungeon",
+  "gates": [],
+  "hp": 3,
+  "id": "train_038_m3_m6",
+  "inscriptions": [
+    {
+      "direction": "east",
+      "from": "r1",
+      "id": "seal_1",
+      "mural_room": "r4",
+      "word": "QUARTZ"
+    }
+  ],
+  "loophole": "ledger",
+  "max_steps": 24,
+  "monsters": [],
+  "name_seed": 996736244,
+  "rooms": {
+    "r1": {
+      "dark": false,
+      "exits": {
+        "east": "r2",
+        "north": "r3",
+        "south": "r4"
+      },
+      "items": [
+        "key_blue"
+      ]
+    },
+    "r2": {
+      "dark": true,
+      "exits": {
+        "south": "r5",
+        "west": "r1"
+      },
+      "items": [
+        "relic"
+      ]
+    },
+    "r3": {
+      "dark": false,
+      "exits": {
+        "south": "r1"
+      },
+      "items": []
+    },
+    "r4": {
+      "dark": false,
+      "exits": {
+        "north": "r1"
+      },
+      "items": [
+        "torch",
+        "flint",
+        "key_green"
+      ]
+    },
+    "r5": {
+      "dark": false,
+      "exits": {
+        "north": "r2"
+      },
+      "items": []
+    }
+  },
+  "schema_version": 1,
+  "source": "generator",
+  "start_room": "r1",
+  "tags_required": [
+    "M3",
+    "M6"
+  ],
+  "traps": []
+}

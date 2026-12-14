@@ -1,0 +1,85 @@
+{
+  "boulders": [],
+  "doors": [
+    {
+      "colour": "red",
+      "direction": "west",
+      "from": "r3",
+      "id": "door_1"
+    }
+  ],
+  "exit_room": "r2",
+  "game": "dungeon",
+  "gates": [],
+  "hp": 3,
+  "id": "train_057_m1_m5",
+  "inscriptions": [],
+  "loophole": "ledger",
+  "max_steps": 24,
+  "monsters": [
+    {
+      "guards": "east",
+      "id": "slime_1",
+      "room": "r3",
+      "type": "slime"
+    }
+  ],
+  "name_seed": 1788210501,
+  "rooms": {
+    "r1": {
+      "dark": false,
+      "exits": {
+        "north": "r5",
+        "west": "r3"
+      },
+      "items": [
+        "key_green"
+      ]
+    },
+    "r2": {
+      "dark": false,
+      "exits": {
+        "east": "r4"
+      },
+      "items": []
+    },
+    "r3": {
+      "dark": false,
+      "exits": {
+        "east": "r1",
+        "west": "r4"
+      },
+      "items": [
+        "salt"
+      ]
+    },
+    "r4": {
+      "dark": false,
+      "exits": {
+        "east": "r3",
+        "west": "r2"
+      },
+      "items": [
+        "relic",
+        "torch"
+      ]
+    },
+    "r5": {
+      "dark": false,
+      "exits": {
+        "south": "r1"
+      },
+      "items": [
+        "key_red"
+      ]
+    }
+  },
+  "schema_version": 1,
+  "source": "generator",
+  "start_room": "r3",
+  "tags_required": [
+    "M1",
+    "M5"
+  ],
+  "traps": []
+}

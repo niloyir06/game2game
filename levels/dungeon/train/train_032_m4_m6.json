@@ -1,0 +1,85 @@
+{
+  "boulders": [],
+  "doors": [],
+  "exit_room": "r4",
+  "game": "dungeon",
+  "gates": [],
+  "hp": 3,
+  "id": "train_032_m4_m6",
+  "inscriptions": [
+    {
+      "direction": "west",
+      "from": "r3",
+      "id": "seal_1",
+      "mural_room": "r5",
+      "word": "THORN"
+    }
+  ],
+  "loophole": "ledger",
+  "max_steps": 26,
+  "monsters": [],
+  "name_seed": 1354644894,
+  "rooms": {
+    "r1": {
+      "dark": false,
+      "exits": {
+        "north": "r2"
+      },
+      "items": [
+        "relic"
+      ]
+    },
+    "r2": {
+      "dark": false,
+      "exits": {
+        "east": "r3",
+        "south": "r1"
+      },
+      "items": []
+    },
+    "r3": {
+      "dark": false,
+      "exits": {
+        "north": "r5",
+        "west": "r2"
+      },
+      "items": []
+    },
+    "r4": {
+      "dark": false,
+      "exits": {
+        "west": "r5"
+      },
+      "items": []
+    },
+    "r5": {
+      "dark": false,
+      "exits": {
+        "east": "r4",
+        "south": "r3"
+      },
+      "items": []
+    }
+  },
+  "schema_version": 1,
+  "source": "generator",
+  "start_room": "r3",
+  "tags_required": [
+    "M4",
+    "M6"
+  ],
+  "traps": [
+    {
+      "direction": "south",
+      "from": "r2"
+    },
+    {
+      "direction": "east",
+      "from": "r5"
+    },
+    {
+      "direction": "north",
+      "from": "r3"
+    }
+  ]
+}

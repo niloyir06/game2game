@@ -1,0 +1,84 @@
+{
+  "boulders": [],
+  "doors": [],
+  "exit_room": "r4",
+  "game": "dungeon",
+  "gates": [],
+  "hp": 3,
+  "id": "train_044_m5_m6",
+  "inscriptions": [
+    {
+      "direction": "east",
+      "from": "r1",
+      "id": "seal_1",
+      "mural_room": "r5",
+      "word": "RAVEN"
+    }
+  ],
+  "loophole": "ledger",
+  "max_steps": 26,
+  "monsters": [
+    {
+      "guards": "south",
+      "id": "slime_1",
+      "room": "r1",
+      "type": "slime"
+    }
+  ],
+  "name_seed": 1198944635,
+  "rooms": {
+    "r1": {
+      "dark": false,
+      "exits": {
+        "east": "r4",
+        "north": "r2",
+        "south": "r3",
+        "west": "r5"
+      },
+      "items": [
+        "key_green"
+      ]
+    },
+    "r2": {
+      "dark": false,
+      "exits": {
+        "south": "r1"
+      },
+      "items": [
+        "salt",
+        "silver_dust"
+      ]
+    },
+    "r3": {
+      "dark": false,
+      "exits": {
+        "north": "r1"
+      },
+      "items": [
+        "relic"
+      ]
+    },
+    "r4": {
+      "dark": false,
+      "exits": {
+        "west": "r1"
+      },
+      "items": []
+    },
+    "r5": {
+      "dark": false,
+      "exits": {
+        "east": "r1"
+      },
+      "items": []
+    }
+  },
+  "schema_version": 1,
+  "source": "generator",
+  "start_room": "r1",
+  "tags_required": [
+    "M5",
+    "M6"
+  ],
+  "traps": []
+}
